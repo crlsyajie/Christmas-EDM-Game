@@ -1,0 +1,42 @@
+{
+  "_note": "Sound effects generated with ElevenLabs (POST /v1/sound-generation). Edit a prompt and re-run `node vo/sfx.mjs`; only changed effects are regenerated. Effects not listed (or not generated) fall back to the game's synth sounds.",
+  "prompt_influence": 0.45,
+  "effects": {
+    "step": {
+      "seconds": 0.5,
+      "prompt": "A single light footstep crunching on fresh powdery snow, close, dry, no reverb"
+    },
+    "pickup": {
+      "seconds": 1,
+      "prompt": "Cheerful magical collect chime, bright sparkly bells rising quickly, cozy Christmas video game pickup sound"
+    },
+    "hop": {
+      "seconds": 0.5,
+      "prompt": "A tiny soft cartoon boing as a small gift box hops, cute and gentle"
+    },
+    "lights": {
+      "seconds": 1.2,
+      "prompt": "A string of Christmas fairy lights switching on with a soft electric hum and a gentle twinkling shimmer"
+    },
+    "midnight": {
+      "seconds": 3.5,
+      "prompt": "A warm church bell striking midnight once with festive sleigh bell sparkle, cozy Christmas night"
+    },
+    "boom": {
+      "seconds": 2,
+      "prompt": "A distant firework: short rising whistle, bright pop, then soft crackling sparkles, outdoor night"
+    },
+    "bark": {
+      "seconds": 0.6,
+      "prompt": "One short happy bark from a small friendly dog, close, clean"
+    },
+    "meow": {
+      "seconds": 0.8,
+      "prompt": "A soft short cat chirp, a curious little mrrp trill, close, clean"
+    },
+    "nico": {
+      "seconds": 0.7,
+      "prompt": "One short friendly woof from a big doberman dog, deep and clean, close, no reverb"
+    }
+  }
+}

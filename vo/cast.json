@@ -1,0 +1,104 @@
+{
+  "_note": "Voices and direction. The full direction sheet (who each character is, each line's situation and intent) is vo/VO_DIRECTION.md; the Performed lines from it are copied into speech below.",
+  "model_id": "eleven_v3",
+  "output_format": "mp3_44100_64",
+  "stability": 0.5,
+  "_stability_note": "v3 accepts 0.0 (creative), 0.5 (natural) or 1.0 (robust). 0.5 keeps reads natural and still lets the tags land.",
+  "cast": {
+    "rio": {
+      "voice_id": "w9xM4Spfmuw28ZXAirWK",
+      "voice_name": "Irene - Friendly, Expressive, Conversational",
+      "brief": "Crystal, Chris's coworker (the character id stays \"rio\" in code). Friendly, quick, a little frazzled but never panicked. Talks like a real teammate, not an announcer."
+    },
+    "dex": {
+      "voice_id": "UaYTS0wayjmO9KD1LR4R",
+      "voice_name": "Asher - Confident, Charismatic & Playful",
+      "brief": "Runs the snow machine. Laid-back, proud of his fake snow, dry sense of humour."
+    },
+    "ning": {
+      "voice_id": "YyqkX0AHv8W5D1vxG9lR",
+      "voice_name": "Hazel - Warm, Witty & Conversational",
+      "brief": "Nora, the cocoa stand owner. Warm, a bit exasperated by the greedy gift, motherly."
+    },
+    "oscar": {
+      "voice_id": "NOpBlnGInO9m6vDvFkFC",
+      "voice_name": "Grandpa Spuds Oxley",
+      "brief": "Gus, an old fisherman. Slow, deadpan, quietly amused."
+    },
+    "junjun": {
+      "voice_id": "8Nk8I5ppt8McdkOKacjr",
+      "voice_name": "Mina - Energetic and Cheerful",
+      "brief": "Milo, a kid with a stubborn dog. Earnest, a little embarrassed by Biscuit."
+    },
+    "ben": {
+      "voice_id": "IbbR6Av0dWuQJS0b8JVT",
+      "voice_name": "Hugo - Warm and Grounded",
+      "brief": "Ben, the night-bus driver. Sleepy, easygoing, gently teasing once awake."
+    },
+    "lola": {
+      "voice_id": "S0erf8BY5pzZPCxzCfku",
+      "voice_name": "Grandma Sela Tanda - Old Storyteller",
+      "brief": "Grandma Pearl at the karaoke. Lively, competitive, delighted."
+    },
+    "g0": {
+      "voice_id": "0OteN0TNg6Kyaflk2DY8",
+      "voice_name": "Bea - Cute, Sweet, and Charming",
+      "brief": "The five gifts share one small, sweet voice. Sincere first, playful second."
+    },
+    "g1": {
+      "voice_id": "0OteN0TNg6Kyaflk2DY8"
+    },
+    "g2": {
+      "voice_id": "0OteN0TNg6Kyaflk2DY8"
+    },
+    "g3": {
+      "voice_id": "0OteN0TNg6Kyaflk2DY8"
+    },
+    "g4": {
+      "voice_id": "0OteN0TNg6Kyaflk2DY8"
+    }
+  },
+  "skip": [
+    "biscuit",
+    "cat"
+  ],
+  "_speech_note": "Directed line as performed, keyed by the line as written in the game. [tags] are delivery cues and are not spoken.",
+  "speech": {
+    "Keep going, Chris! The big tree's in the plaza, right behind you.": "[calling across the plaza] Keep going, Chris! The big tree's in the plaza, right behind you.",
+    "Follow the orange arrow if you get lost. I'll keep the coffee warm.": "[easy, teasing] Follow the orange arrow if you get lost. I'll keep the coffee warm.",
+    "That's all five! To the tree, Chris. Go!": "[delighted] That's all five! To the tree, Chris. Go!",
+    "Chris! Workroom wrapped five thank-you gifts, and they grew legs!": "[catching her breath, amused] Chris! Workroom wrapped five thank-you gifts — and they grew legs!",
+    "Catch all five and get them to the big tree before midnight. Go!": "[quick, practical] Catch all five and get them to the big tree before midnight. Go!",
+    "All five, right on time. Nice work, Chris!": "[letting out a relieved laugh] All five, right on time. Nice work, Chris!",
+    "Merry Christmas! Thank you for this year.": "[softer, sincere] Merry Christmas! Thank you for this year.",
+    "Oh, finally! Is this little box yours?": "[relieved] Oh, finally! Is this little box yours?",
+    "It asked for one cocoa. Then a second. Then a third.": "[fondly exasperated] It asked for one cocoa. Then a second. Then a third.",
+    "Come back for cocoa. Bring the client. Bring two clients.": "[warm, joking] Come back for cocoa. Bring the client. Bring two clients.",
+    "Thirty years I've fished this pond.": "[slow, deadpan] Thirty years I've fished this pond.",
+    "First time I've caught a present. It's been hanging there an hour and hasn't complained once.": "[dry, quietly amused] First time I've caught a present. It's been hanging there an hour and hasn't complained once.",
+    "Back to catching actual fish. Probably.": "[dry] Back to catching actual fish. Probably.",
+    "Biscuit found a box and now he won't move. He thinks it's his.": "[frustrated kid] Biscuit found a box and now he won't move. He thinks it's his.",
+    "Biscuit, give it back. ...Good boy!": "[coaxing, then proud] Biscuit, give it back — good boy!",
+    "Biscuit says Merry Christmas. Well. He says arf.": "[giggling] Biscuit says Merry Christmas. Well — he says arf.",
+    "Zzz... five more minutes... zzz...": "[mumbling in his sleep] Mmm, five more minutes.",
+    "Hm? Oh! This is yours? Best pillow I've ever had.": "[groggy, then surprised] Hm? Oh! This is yours? Best pillow I've ever had.",
+    "Last bus to the plaza leaves at midnight. You're cutting it close!": "[easygoing, teasing] Last bus to the plaza leaves at midnight. You're cutting it close!",
+    "This box just scored 100 on karaoke. NOBODY scores 100.": "[amazed, delighted] This box just scored a hundred on karaoke. Nobody scores a hundred!",
+    "Take it, take it. Before it starts the encore.": "[laughing, shooing it away] Take it, take it — before it starts the encore.",
+    "Next year, I'm scoring 100 too.": "[playfully competitive] Next year? I'm scoring a hundred too.",
+    "Sorry! I'm the gift for YOUR TRUST. It's a big one, so I needed the energy.": "[sheepish] Sorry! I'm the gift for your trust. It's a big one, so I needed the energy.",
+    "I'm the gift for YOUR PATIENCE. Waiting is kind of my whole thing.": "[calm, content] I'm the gift for your patience. Waiting is kind of my whole thing.",
+    "(muffled) I'm the gift for ALL THE FEEDBACK. Honestly, this is the most feedback I've ever received.": "[muffled, squashed under a dog] I'm the gift for all the feedback. Honestly — this is the most feedback I've ever received.",
+    "I'm the gift for ALL THE LATE NIGHTS. I'm very good at staying up. Unlike him.": "[proud] I'm the gift for all the late nights. I'm very good at staying up. [whispering] Unlike him.",
+    "I'm the gift for YOUR BIG IDEAS! We hit every high note together this year!": "[buzzing, proud] I'm the gift for your big ideas! We hit every high note together this year!",
+    "A client asked for snow. Here. In the tropics.": "[proud, deadpan] A client asked for snow. Here. In the tropics.",
+    "So we made snow. That's the job, right?": "[with a shrug] So we made snow. That's the job, right?",
+    "The front of the office! Follow the orange arrow.": "[pointing the way] The front of the office! Follow the orange arrow.",
+    "Oh! Chris! Crystal needs you at the front of the office. Hurry!": "[suddenly remembering] Oh! Chris! Crystal needs you at the front of the office. Hurry!"
+  },
+  "_pace_note": "Pace comes from the direction (VO_DIRECTION.md), not from time-stretching. After recording, only dead pauses longer than 0.25 s are trimmed.",
+  "post": {
+    "tempo": 1,
+    "max_pause": 0.25
+  }
+}

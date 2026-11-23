@@ -1,0 +1,8 @@
+# secrets
+vo/.env
+.env
+
+# local
+.DS_Store
+node_modules/
+.claude/
