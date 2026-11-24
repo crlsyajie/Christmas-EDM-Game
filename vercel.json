@@ -1,0 +1,3 @@
+{
+  "rewrites": [{ "source": "/:company((?!.*\\.).*)", "destination": "/index.html" }]
+}

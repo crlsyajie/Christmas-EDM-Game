@@ -4,7 +4,38 @@ A ~20-second, single-file, 2D pixel game for Tuncarp's clients. It runs on phone
 
 **Story:** You start at the snow machine, where Dex tells his fake-snow joke and sends you to the front of the office. There Rio explains: Someone typed "wrap the thank-you gifts for {client}" into Workroom. It made five presents, and the presents grew legs. Walk into them around town (no stopping to talk) and bring them to the plaza tree before midnight. The townsfolk still have optional lines if you talk to them. Each present is a thank-you: trust, patience, feedback, support, big ideas. The game ends on a personal letter from Tuncarp.
 
-## One site for all clients
+## Links per company (no typing needed)
+Each company gets its own link, and the home screen shows their name as a banner. There is no text box any more.
+Send `https://<your-domain>/<link>`:
+
+| Company | Link |
+|---|---|
+| Aldar | `/aldar` |
+| Wasl | `/wasl` |
+| Publicis PH | `/publicis-ph` |
+| Publicis Japan | `/publicis-japan` |
+| Valtech SG | `/valtech-sg` |
+| Valtech UAE | `/valtech-uae` |
+| Moonjar | `/moonjar` |
+| Tribal Experience | `/tribal-experience` |
+| Roosterpunk | `/roosterpunk` |
+| Metropolis | `/metropolis` |
+| Mission+ | `/mission-plus` |
+| This is Definition | `/this-is-definition` |
+| Omnicom | `/omnicom` |
+| Battenhall | `/battenhall` |
+| BoniPrime | `/boniprime` |
+| Loft Spaces | `/loft-spaces` |
+| A&R Biz | `/ar-biz` |
+| Waystone | `/waystone` |
+| Yumami PH | `/yumami-ph` |
+
+- Capitals and spacing don't matter (`/Aldar`, `/aldar`, `/publicisjapan` all work). A name that isn't on the list still works: `/koi-bank` shows "Koi Bank".
+- The bare address `/` plays a generic version with no company name.
+- **Hosting:** host the game at the root of a domain or subdomain (e.g. `holidays.tuncarp.com/aldar`). Netlify reads `_redirects` and Vercel reads `vercel.json`, so company links work there with no extra setup. On a host without rewrites (S3, GitHub Pages), use `/?for=aldar` or `/#aldar` instead, which work anywhere.
+- Locally: `node serve.cjs`, then open http://localhost:8765/aldar.
+
+## One site for all clients (old: typed name)
 Every client gets the same link. The title screen asks for the company name, and the game won't start without one. That name goes into Rio's lines and into the letter ("Dear Koi Bank,"). The browser remembers it for replays.
 
 - **Client list (optional):** fill `const CLIENTS=[]` near the top of the script with the 17 names, spelled the way they should appear. Names typed with different capitals or spacing are corrected to that spelling, and the list shows as suggestions. Names not on the list still work.

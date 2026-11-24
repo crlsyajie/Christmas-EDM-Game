@@ -131,6 +131,75 @@ h1,.letter h2{text-wrap:balance}
 .letter .sig{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}
 .letter .sig svg{width:200px;height:auto}
 .letter .row{display:flex;justify-content:center;margin-top:18px}
+
+/* ---------- UI v2: pixel-frame look, scaled for every screen from small phones to ultrawide ----------
+   --k is one "UI unit" that grows with the screen (1% of the width, or 1.6% of the height on wide screens);
+   every size is clamped so phones keep readable minimums and huge monitors don't go overboard. */
+:root{--k:min(1vw,1.6vh);--frame:#ffd166;--frame2:#ff5c02;--inkc:#1a1024}
+/* top bar */
+#hud{top:max(clamp(10px,calc(var(--k)*1.2),26px),env(safe-area-inset-top));left:clamp(12px,calc(var(--k)*1.6),40px);right:clamp(12px,calc(var(--k)*1.6),40px)}
+.pill{font-size:clamp(16px,calc(var(--k)*1.9),36px);padding:clamp(6px,calc(var(--k)*.7),14px) clamp(10px,calc(var(--k)*1.1),22px);border-radius:6px;border:3px solid var(--frame);background:linear-gradient(180deg,rgba(30,22,58,.95),rgba(15,10,32,.95));box-shadow:0 0 0 3px var(--inkc),0 6px 18px rgba(0,0,0,.35)}
+#clock{min-width:clamp(84px,calc(var(--k)*9),190px);color:#fff4d6}
+#mute{width:clamp(44px,calc(var(--k)*4.6),88px);height:clamp(44px,calc(var(--k)*4.6),88px);font-size:clamp(19px,calc(var(--k)*2.1),38px)}
+#slots{gap:clamp(2px,calc(var(--k)*.3),6px)}
+#slots canvas{width:clamp(20px,calc(var(--k)*2.7),54px);height:clamp(24px,calc(var(--k)*3.2),64px)}
+/* dialogue box: dark glass with a gold + orange pixel double frame */
+#dlg{bottom:max(clamp(12px,calc(var(--k)*1.6),36px),env(safe-area-inset-bottom))}
+#dbox{border-radius:6px;border:3px solid var(--frame);background:linear-gradient(180deg,rgba(30,22,58,.97),rgba(15,10,32,.97));
+  box-shadow:0 0 0 3px var(--inkc),0 0 0 6px rgba(255,92,2,.75),0 18px 48px rgba(0,0,0,.55),inset 0 2px 0 rgba(255,255,255,.08);
+  max-width:min(94vw,calc(var(--k)*84),1500px);padding:clamp(30px,calc(var(--k)*3.6),66px) clamp(18px,calc(var(--k)*2.6),48px) clamp(22px,calc(var(--k)*2.6),48px)}
+#dlg.duo #dbox{max-width:min(100%,calc(var(--k)*74),1320px)}
+#dtext{font-size:clamp(18px,calc(var(--k)*2.6),48px);line-height:1.42;letter-spacing:.01em;color:#fff6e6;text-shadow:2px 2px 0 rgba(0,0,0,.45)}
+#dplate{border:3px solid var(--frame2);border-radius:4px;background:var(--inkc);box-shadow:0 0 0 2px #000,4px 4px 0 rgba(0,0,0,.45);padding:clamp(6px,calc(var(--k)*.75),14px) clamp(12px,calc(var(--k)*1.4),26px);left:clamp(18px,calc(var(--k)*2.6),48px)}
+#dplate.r{left:auto;right:clamp(18px,calc(var(--k)*2.6),48px)}
+#dname{font-family:'Press Start 2P',ui-monospace,monospace;font-size:clamp(12px,calc(var(--k)*1.35),26px);letter-spacing:.06em;line-height:1.25;color:#fff4d6;text-shadow:2px 2px 0 #000}
+#dtitle{font-size:clamp(11px,calc(var(--k)*1.15),20px);margin-top:4px}
+#dnext{font-size:0;width:0;height:0;border-left:clamp(7px,calc(var(--k)*.8),14px) solid transparent;border-right:clamp(7px,calc(var(--k)*.8),14px) solid transparent;
+  border-top:clamp(9px,calc(var(--k)*1),18px) solid var(--frame);right:clamp(14px,calc(var(--k)*1.7),32px);bottom:clamp(10px,calc(var(--k)*1.2),24px);animation:blinkUi 1s steps(2) infinite}
+@keyframes blinkUi{50%{opacity:.2}}
+#bust{--bh:clamp(170px,calc(var(--k)*30),560px)}
+/* conversation portraits: either side of the box, never overlapping, scaled to the screen */
+#duo{--ph:min(62vh,70vw,940px);--pw:calc(var(--ph)*.747);--gap:min(25vw,calc(var(--k)*30),520px)}
+#duo img{height:var(--ph);bottom:clamp(92px,calc(var(--k)*13.5),330px)}
+#duoL{left:max(var(--gut),calc(50% - var(--pw) - var(--gap)))}
+#duoR{right:max(var(--gut),calc(50% - var(--pw) - var(--gap)))}
+/* cards */
+#opener .thx{max-width:min(94vw,calc(var(--k)*64),1100px);border-radius:6px;border:3px solid var(--frame);background:linear-gradient(180deg,rgba(30,22,58,.97),rgba(15,10,32,.97));
+  box-shadow:0 0 0 3px var(--inkc),0 0 0 6px rgba(255,92,2,.7),0 24px 70px rgba(0,0,0,.6);padding:clamp(22px,calc(var(--k)*3.6),64px) clamp(20px,calc(var(--k)*3.6),64px) clamp(20px,calc(var(--k)*3),56px)}
+#opener .thx.wide{max-width:min(94vw,calc(var(--k)*80),1400px)}
+#opener .thx-k{font-family:'Press Start 2P',ui-monospace,monospace;font-size:clamp(9px,calc(var(--k)*1),18px);letter-spacing:.08em;line-height:1.5}
+#opener h2{font-size:clamp(24px,calc(var(--k)*3.6),64px)}
+#opener p{font-size:clamp(17px,calc(var(--k)*2.1),38px)}
+#thxGo,#thxAlt{font-size:clamp(16px,calc(var(--k)*1.9),34px);border-radius:4px}
+#thxGo{box-shadow:0 0 0 3px var(--inkc),0 5px 0 3px #b9741c}
+.thx-media .soon{font-size:clamp(14px,calc(var(--k)*1.7),30px)}
+.thx-media{width:min(100%,calc(46vh*16/9));margin-left:auto;margin-right:auto}   /* the video never makes the card taller than the screen */
+#opener .thx{max-height:calc(100vh - 32px);overflow:auto}
+#opener h2 .num{font-size:1.35em;line-height:.8;color:var(--gold)}
+.thx-media .soon b{width:clamp(56px,calc(var(--k)*6.5),120px);height:clamp(56px,calc(var(--k)*6.5),120px)}
+/* toast: framed, wraps instead of being cut off */
+#toast{font-size:clamp(15px,calc(var(--k)*2),36px);border-radius:6px;border:3px solid var(--frame2);box-shadow:0 0 0 3px var(--inkc),0 8px 24px rgba(0,0,0,.45);white-space:normal;text-align:center;max-width:min(92vw,calc(var(--k)*70));padding:clamp(8px,calc(var(--k)*.9),18px) clamp(14px,calc(var(--k)*1.8),32px)}
+/* title screen */
+h1{font-size:clamp(46px,min(12vw,calc(var(--k)*11)),200px)}
+.presents{font-size:clamp(14px,calc(var(--k)*1.8),34px)}
+#nameForm{width:min(92vw,calc(var(--k)*48),900px)}
+#nameForm label{font-size:clamp(15px,calc(var(--k)*1.8),32px)}
+#company{font-size:clamp(20px,calc(var(--k)*2.5),44px);border-radius:6px}
+.big{font-size:clamp(22px,calc(var(--k)*2.6),48px);padding:clamp(14px,calc(var(--k)*1.4),28px) clamp(36px,calc(var(--k)*4.4),84px);border-radius:6px}
+.for{font-size:clamp(16px,calc(var(--k)*2.1),38px)}
+.small{font-size:clamp(15px,calc(var(--k)*1.7),30px)}
+/* the company's name on its own home banner */
+#forName{font-family:'Press Start 2P',ui-monospace,monospace;color:var(--gold);font-size:clamp(20px,min(6.4vw,calc(var(--k)*4.6)),92px);line-height:1.25;margin:-.1em auto .9em;max-width:94vw;
+  text-wrap:balance;overflow-wrap:anywhere;text-shadow:3px 3px 0 #1a1024,-1px -1px 0 #1a1024,0 0 28px rgba(255,170,70,.45);animation:nameIn .6s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes nameIn{from{transform:translateY(10px) scale(.92);opacity:0}}
+#forline{margin-bottom:.5em}
+#nameForm .err,#nameForm small{font-size:clamp(14px,calc(var(--k)*1.5),26px)}
+/* phones keep their own layout (one portrait at a time, compact bar) */
+@media (max-width:600px),(max-aspect-ratio:4/5){
+  #duo img{height:min(50vh,112vw);bottom:clamp(150px,23vh,230px)}
+  #duoL{left:0}#duoR{right:0}
+}
+@media (max-width:420px){#slots canvas{width:20px;height:24px}#clock{min-width:84px;font-size:1.25em}.pill{padding:6px 10px}#mute{width:44px;height:44px;font-size:19px}}
 </style>
 </head>
 <body>
@@ -173,14 +242,11 @@ h1,.letter h2{text-wrap:balance}
     <div class="presents">presents</div>
     <h1>Runaway<br>Presents</h1>
     <p class="for" id="forline">A little holiday thank-you</p>
-    <form id="nameForm" autocomplete="on" novalidate>
-      <label for="company">Your company name</label>
-      <input id="company" name="organization" autocomplete="organization" maxlength="40" list="clientList" enterkeyhint="go" spellcheck="false">
-      <datalist id="clientList"></datalist>
-      <p id="nameErr" aria-live="polite"></p>
+    <div id="forName" class="hidden"></div>
+    <form id="nameForm" novalidate>
       <button class="big" id="startBtn" type="submit">Start</button>
     </form>
-    <p class="small" id="hint">About a minute. Sound on.</p>
+    <p class="small" id="hint">A few minutes. Sound on.</p>
   </div>
 </div>
 
@@ -208,12 +274,24 @@ const T=16, MW=44, MH=36, WPX=MW*T, HPX=MH*T;
 const params=new URLSearchParams(location.search);
 // Optional: list the 17 clients' names here, exactly as they should appear. Typed names that match
 // (ignoring case and spacing) use this spelling, and the list shows as suggestions. Any other name still works.
-const CLIENTS=[];
+// Every company on the brief. Each gets its own link: /aldar, /wasl, /publicis-japan … (see README "Links per company").
+const CLIENTS=['Aldar','Wasl','Publicis PH','Publicis Japan','Valtech SG','Valtech UAE','Moonjar','Tribal Experience','Roosterpunk','Metropolis','Mission+','This is Definition','Omnicom','Battenhall',
+  'BoniPrime','Loft Spaces','A&R Biz','Waystone','Yumami PH'];
+const ROUTE_ALIASES={missionplus:'Mission+',arbiz:'A&R Biz',anr:'A&R Biz',publicisgroupejapan:'Publicis Japan',pgj:'Publicis Japan',yumami:'Yumami PH',definition:'This is Definition'};
 // The end card's video. Leave empty to show "coming soon"; set to an .mp4 URL, or a YouTube/Vimeo embed URL, when it's ready.
 const VIDEO_URL='';
 const cleanName=v=>String(v||'').replace(/[<>]/g,'').replace(/\s+/g,' ').trim().slice(0,40);
 const canonName=v=>{const n=cleanName(v),k=n.toLowerCase();return CLIENTS.find(c=>c.toLowerCase()===k)||n;};
 let CLIENT='',WHO='our clients';
+/* which company is this link for? /aldar (path), /#aldar (hash) or ?for=aldar all work. Known companies get their exact
+   spelling ("Mission+", "A&R Biz"); anything else becomes a readable name ("koi-bank" -> "Koi Bank"). */
+function routeCompany(){
+  const segs=location.pathname.split('/').filter(Boolean);let s=decodeURIComponent(segs.length?segs[segs.length-1]:'').replace(/\.html?$/i,'');
+  if(/^index$/i.test(s))s='';if(!s)s=decodeURIComponent(location.hash.replace(/^#\/?/,''));if(!s)s=params.get('for')||params.get('to')||'';
+  s=cleanName(s);if(!s)return '';const key=s.toLowerCase().replace(/[^a-z0-9]/g,'');
+  const hit=CLIENTS.find(c=>c.toLowerCase().replace(/[^a-z0-9]/g,'')===key)||ROUTE_ALIASES[key];if(hit)return hit;
+  if(/[-_]/.test(s)||s===s.toLowerCase())s=s.replace(/[-_]+/g,' ').replace(/\b\w/g,m=>m.toUpperCase());return cleanName(s);}
+const ROUTED=routeCompany();
 const INK='#1a1428';
 const IS_TOUCH=('ontouchstart' in window)||matchMedia('(pointer:coarse)').matches;
 
@@ -960,7 +1038,10 @@ function nextLine(){
   dialog.voiced=playVoice(l);if(!dialog.voiced&&(l.who==='biscuit'||l.who==='cat'))dialog.voiced=playS(l.who==='biscuit'?'bark':'meow',{vol:1.4});dialog.cps=dialog.voiced?clamp(l.text.length/Math.max(.6,dialog.voiced*.85),40,90):75;
   dlgEl.style.animation='none';void dlgEl.offsetWidth;dlgEl.style.animation='';
 }
-function renderDlgText(){const s=dialog.cur.text.slice(0,dialog.shown);dtext.innerHTML=esc(s).replace(/\b([A-Z]{3,}(?:\s[A-Z]{3,})*)\b/g,'<span class="em">$1</span>');}
+function renderDlgText(){const s=dialog.cur.text.slice(0,dialog.shown),caps=t=>esc(t).replace(/\b([A-Z]{3,}(?:\s[A-Z]{3,})*)\b/g,'<span class="em">$1</span>');
+  // the client's name is highlighted as a whole (so "Valtech UAE" doesn't light up only "UAE"); shouted words like NOBODY still are
+  if(CLIENT&&s.includes(CLIENT)){dtext.innerHTML=s.split(CLIENT).map(caps).join(`<span class="em">${esc(CLIENT)}</span>`);return;}
+  dtext.innerHTML=caps(s);}
 function advance(){if(!dialog.cur)return;if(dialog.shown<dialog.cur.text.length){dialog.shown=dialog.cur.text.length;renderDlgText();}else{sfx.tick();nextLine();}}
 
 /* ---------- audio ---------- */
@@ -1067,7 +1148,7 @@ cvs.addEventListener('pointerup',endJoy);cvs.addEventListener('pointercancel',en
 dlgEl.addEventListener('pointerdown',e=>{e.preventDefault();advance();});
 $('#mute').addEventListener('click',()=>{initAudio();setMuted(!muted);});
 function onAction(){
-  if(mode==='title'){$('#company').focus();return;}
+  if(mode==='title'){$('#startBtn').focus();return;}
   if(dialog.active){advance();return;}
   if(mode==='play'&&nearby&&time-dlgClosedAt>.5)interact(nearby); // ignore an extra press right after a conversation
 }
@@ -1146,14 +1227,11 @@ const TALK={
 };
 function submitName(e){
   if(e)e.preventDefault();if(mode!=='title')return;
-  const n=canonName($('#company').value);
-  if(!n){$('#nameErr').textContent='Type your company name to unwrap your gift.';$('#company').focus();return;}
-  CLIENT=n;WHO=n;try{localStorage.setItem('rp-company',n);}catch(_){}
-  applyPartner(n);
-  $('#company').blur();startGame();
+  CLIENT=ROUTED;WHO=ROUTED||'our clients';   // the company comes from the link; a bare link plays a generic version
+  applyPartner(ROUTED);startGame();
 }
 async function startGame(){
-  if(mode!=='title'||!CLIENT)return;mode='cut';initAudio();if(AC&&AC.state==='suspended')AC.resume();musicOn=true;if(AC)mNext=AC.currentTime+.1;
+  if(mode!=='title')return;mode='cut';initAudio();if(AC&&AC.state==='suspended')AC.resume();musicOn=true;if(AC)mNext=AC.currentTime+.1;
   $('#title').classList.add('hidden');$('#hud').classList.add('on');
   await opener();
   for(const g of gifts)g.visible=true;slotsEl.id='slots';$('#right').prepend(slotsEl);
@@ -1223,7 +1301,7 @@ async function finale(){
   ],{duo:true});
   playS('nico',{vol:1.2});await wait(700);
   // 3) the video
-  const v=await card({kicker:'A holiday message from Tuncarp',title:`Happy holidays, <b>${esc(CLIENT||'friend')}</b>!`,media:videoMedia(),go:'Play again ↻',alt:'Keep exploring',wide:true});
+  const v=await card({kicker:'A holiday message from Tuncarp',title:`Thank you for <span class="num">2026</span>, <b>${esc(CLIENT||'friend')}</b>!`,media:videoMedia(),go:'Play again ↻',alt:'Keep exploring',wide:true});
   $('#thxMedia').innerHTML='';                                    // stop the video when the card closes
   if(v==='go'){location.reload();return;}
   fireworks=false;marquee.text='';camFocus=null;mode='play';busy=false;
@@ -1269,7 +1347,9 @@ function glyphCv(ch,k,style){const key=ch+'|'+k+'|'+style;if(glyphCache.has(key)
   mg.putImageData(d,0,0);outline(m,INK);
   const sil=mk(W,H),sg=sil.getContext('2d');sg.drawImage(m,0,0);sg.globalCompositeOperation='source-in';sg.fillStyle='#120b1e';sg.fillRect(0,0,W,H);
   const c=mk(W+sh,H+sh),cg=c.getContext('2d');cg.drawImage(sil,sh,sh);cg.drawImage(m,0,0);glyphCache.set(key,c);return c;}
-const textW=(str,k)=>str.length*8*k;   // Press Start 2P is monospaced on an 8px grid
+const textW=(str,k)=>str.length*8*k;
+// small labels in the world (gift words like +1 TRUST) in the same pixel title font
+function drawWorldLabel(str,cx,y,alpha=1){str=normT(str);let x=Math.round(cx-textW(str,1)/2);b.globalAlpha=alpha;for(const ch of str){if(ch!==' ')b.drawImage(glyphCv(ch,1,'head'),x-1,Math.round(y)-1);x+=8;}b.globalAlpha=1;}   // Press Start 2P is monospaced on an 8px grid
 function drawPixLine(str,cx,y,k,style,age,stagger=.045){let x=Math.round(cx-textW(str,k)/2);
   for(let i=0;i<str.length;i++){const ch=str[i],t=age-i*stagger;
     if(ch!==' '&&t>0){const e=Math.min(1,t/.32),drop=Math.round(Math.pow(1-e,3)*-k*8),bounce=e<1?0:-Math.round(Math.max(0,Math.sin(Math.min(1,(t-.32)/.2)*Math.PI))*Math.max(1,k/3));
@@ -1310,7 +1390,7 @@ function showEnd(){
   mode='end';$('#hud').classList.remove('on');$('#dear').textContent=`Dear ${CLIENT||'friend'},`;
   const e=$('#end');e.classList.remove('hidden');requestAnimationFrame(()=>e.classList.add('on'));
 }
-$('#nameForm').addEventListener('submit',submitName);$('#company').addEventListener('input',()=>{$('#nameErr').textContent='';applyPartner(cleanName($('#company').value));});
+$('#nameForm').addEventListener('submit',submitName);
 $('#againBtn').addEventListener('click',()=>location.reload());
 
 /* ---------- update ---------- */
@@ -1459,7 +1539,7 @@ function render(){
   // bubble
   if(nearby&&!dialog.active){const bx=Math.round(nearby.x),by=Math.round(nearby.y-(nearby.kind==='gift'?20:nearby.kind==='dog'||nearby.kind==='cat'?16:27)+Math.sin(time*5)*1.5);b.fillStyle=INK;b.fillRect(bx-6,by-5,13,8);b.fillRect(bx-1,by+3,3,2);b.fillStyle='#fff4e0';b.fillRect(bx-5,by-4,11,6);b.fillRect(bx,by+2,1,2);b.fillStyle=INK;for(const o of[-3,0,3])b.fillRect(bx+o,by-1,1,1);}
   // floats
-  for(const f of floats){const k=f.t/f.dur;b.globalAlpha=k>.75?(1-k)*4:1;ptext(b,f.txt,f.x,f.y-k*10,f.col,{sc:2});}b.globalAlpha=1;
+  for(const f of floats){const k=f.t/f.dur;drawWorldLabel(f.txt,f.x,f.y-k*10-4,k>.75?(1-k)*4:1);}b.globalAlpha=1;
   // pointer
   if(HUNT&&mode==='play'&&!huntDone)drawPointer(cx,cy);
   b.setTransform(1,0,0,1,0,0);
@@ -1509,10 +1589,10 @@ function loop(ts){const dt=Math.min(.05,(ts-lastTs)/1000||0);lastTs=ts;
   requestAnimationFrame(loop);}
 (async function boot(){try{document.fonts.load('16px "Press Start 2P"').then(()=>glyphCache.clear());}catch(e){}
   $('#tlogo').innerHTML=LOGO_SVG;$('#elogo').innerHTML=LOGO_SVG;
-  {let pre=cleanName(params.get('for')||params.get('to'));if(!pre){try{pre=cleanName(localStorage.getItem('rp-company'));}catch(_){}}if(pre)$('#company').value=canonName(pre);}
-  const dl=$('#clientList');for(const c of CLIENTS){const o=document.createElement('option');o.value=c;dl.appendChild(o);}
-  $('#hint').textContent='About a minute. Sound on.';
-  if(!IS_TOUCH&&!$('#company').value)setTimeout(()=>$('#company').focus(),300);
+  if(ROUTED){$('#forline').textContent='A little holiday thank-you for';$('#forName').textContent=ROUTED;$('#forName').classList.remove('hidden');
+    document.title=`Happy holidays, ${ROUTED} · Tuncarp`;}
+  $('#hint').textContent='A few minutes. Sound on.';
+  if(!IS_TOUCH)setTimeout(()=>$('#startBtn').focus({preventScroll:true}),300);
   setMuted(muted);
   logoImg.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(LOGO_SVG);
   await new Promise(r=>{logoImg.onload=r;logoImg.onerror=r;setTimeout(r,1500);});
