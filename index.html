@@ -200,6 +200,12 @@ h1{font-size:clamp(46px,min(12vw,calc(var(--k)*11)),200px)}
   #duoL{left:0}#duoR{right:0}
 }
 @media (max-width:420px){#slots canvas{width:20px;height:24px}#clock{min-width:84px;font-size:1.25em}.pill{padding:6px 10px}#mute{width:44px;height:44px;font-size:19px}}
+/* conversation text: centred in the box at every screen size; with a single townsperson the box itself stays centred (a spacer mirrors the portrait) */
+#dtext{text-align:center}
+#dtext .ghost{visibility:hidden}
+@media (min-width:601px){#dlg:not(.duo)::after{content:'';flex:none;width:calc(clamp(170px,calc(var(--k)*30),560px)*.609)}}
+#dlg.duo #dbox{padding-left:clamp(18px,calc(var(--k)*2.6),48px)}   /* same padding both sides, so centred text sits dead centre */
+@media (max-width:600px){#dlg #dbox,#dlg.duo #dbox{max-width:100%;width:100%}#dlg:not(.duo) #dplate{left:auto;right:clamp(18px,calc(var(--k)*2.6),48px)}}   /* phones: the box spans the screen; a townsperson's name plate sits right, clear of their portrait */
 </style>
 </head>
 <body>
@@ -1038,10 +1044,16 @@ function nextLine(){
   dialog.voiced=playVoice(l);if(!dialog.voiced&&(l.who==='biscuit'||l.who==='cat'))dialog.voiced=playS(l.who==='biscuit'?'bark':'meow',{vol:1.4});dialog.cps=dialog.voiced?clamp(l.text.length/Math.max(.6,dialog.voiced*.85),40,90):75;
   dlgEl.style.animation='none';void dlgEl.offsetWidth;dlgEl.style.animation='';
 }
-function renderDlgText(){const s=dialog.cur.text.slice(0,dialog.shown),caps=t=>esc(t).replace(/\b([A-Z]{3,}(?:\s[A-Z]{3,})*)\b/g,'<span class="em">$1</span>');
-  // the client's name is highlighted as a whole (so "Valtech UAE" doesn't light up only "UAE"); shouted words like NOBODY still are
-  if(CLIENT&&s.includes(CLIENT)){dtext.innerHTML=s.split(CLIENT).map(caps).join(`<span class="em">${esc(CLIENT)}</span>`);return;}
-  dtext.innerHTML=caps(s);}
+function renderDlgText(){
+  /* the whole line is laid out from the first letter; the part not typed yet is invisible, so centred text never slides sideways while it types.
+     The client's name is gold as a whole (so "Valtech UAE" doesn't light up only "UAE"); shouted words like NOBODY are gold too. */
+  const full=dialog.cur.text,n=dialog.shown,seg=[];
+  const caps=t=>{let last=0;t.replace(/\b([A-Z]{3,}(?:\s[A-Z]{3,})*)\b/g,(m,_,i)=>{if(i>last)seg.push([t.slice(last,i),0]);seg.push([m,1]);last=i+m.length;return m;});if(last<t.length)seg.push([t.slice(last),0]);};
+  if(CLIENT&&full.includes(CLIENT))full.split(CLIENT).forEach((p,i)=>{if(i)seg.push([CLIENT,1]);caps(p);});else caps(full);
+  const html=(x,em)=>x?(em?`<span class="em">${esc(x)}</span>`:esc(x)):'';
+  let pos=0,shown='',ghost='';
+  for(const[t,em]of seg){const a=Math.max(0,Math.min(t.length,n-pos));shown+=html(t.slice(0,a),em);ghost+=html(t.slice(a),em);pos+=t.length;}
+  dtext.innerHTML=shown+(ghost?`<span class="ghost" aria-hidden="true">${ghost}</span>`:'');}
 function advance(){if(!dialog.cur)return;if(dialog.shown<dialog.cur.text.length){dialog.shown=dialog.cur.text.length;renderDlgText();}else{sfx.tick();nextLine();}}
 
 /* ---------- audio ---------- */
