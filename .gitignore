@@ -9,3 +9,6 @@ node_modules/
 
 # reference photos of real people (keep out of the repo)
 dev/ref/
+
+# exported archives
+*.zip

@@ -25,7 +25,7 @@ p.note{max-width:1280px;margin:10px auto;padding:0 16px;color:var(--muted);font-
 <div class="stage" id="stage">
   <img class="por" id="pc" src="../assets/portraits/crystal.png" alt="">
   <img class="por" id="pn" src="../assets/portraits/chris-niko.png" alt="">
-  <div class="dlg"><div class="plate l" id="plate"><b id="nm">Crystal</b><i id="tt">General Manager</i></div>
+  <div class="dlg"><div class="plate l" id="plate"><b id="nm">Crystal</b><i id="tt"></i></div>
     <div id="tx"></div><div class="next">▼</div></div>
 </div>
 <p class="note">Click the scene to step through sample lines. The speaker is lit; the listener dims.</p>
@@ -39,7 +39,7 @@ const LINES=[
 let i=0;
 function show(){const[w,t]=LINES[i],isC=w==='c';
   pc.classList.toggle('dim',!isC);pn.classList.toggle('dim',isC);
-  plate.className='plate '+(isC?'l':'r');nm.textContent=isC?'Crystal':'Chris';tt.textContent=isC?'General Manager':'& Niko';tx.textContent=t;}
+  plate.className='plate '+(isC?'l':'r');nm.textContent=isC?'Crystal':'Chris';tt.textContent='';tx.textContent=t;}
 stage.onclick=()=>{i=(i+1)%LINES.length;show();};show();
 </script>
 </body></html>

@@ -6,4 +6,4 @@ PY=${PY:-$HOME/.local/micromamba/envs/video/bin/python3}
 $PY -I dev/tools/pixelize.py assets/portraits/src/crystal.webp assets/portraits/crystal.png \
   --holes 1221,714
 $PY -I dev/tools/pixelize.py assets/portraits/src/chris-niko.webp assets/portraits/chris-niko.png \
-  --holes 661,76
+  --holes 664,76

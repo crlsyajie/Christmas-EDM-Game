@@ -88,7 +88,7 @@ Every spoken line can be voiced. Until clips are added, characters babble instea
 
 ## Voice (latest)
 - **Recorded voice-over removed.** Characters speak in a cute "meep" babble synthesised in code: a soft tone opens from a muffled "m" into a bright "ee" with a small pitch bounce. Each character keeps their own register, and the letters pick pentatonic notes, so each line always chatters the same tune. The ElevenLabs scripts in vo/ are kept; run node vo/generate.mjs to bring voices back. Biscuit, the cat and Niko still use their sound effects.
-- **Crystal** is the General Manager (her title in the dialogue name plate).
+- **Crystal** and **Chris** show their names only in the dialogue name plate (no job title, no "& Niko").
 
 ## Opening (frontloaded thank-you)
 The game opens on the town square, ringed by 18 Tuncarp employees around the big tree (~7 s):
