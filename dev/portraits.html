@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dialogue Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{--panel:rgba(22,17,42,.94);--line:rgba(255,255,255,.16);--cream:#fff4e0;--orange:#ff5c02;--muted:#b9b0d0}
+html,body{margin:0;background:#0b0816;color:var(--cream);font-family:'Pixelify Sans',ui-monospace,monospace}
+.stage{position:relative;width:min(100vw,1280px);aspect-ratio:16/9;margin:0 auto;overflow:hidden;cursor:pointer;user-select:none;
+  background:radial-gradient(120% 90% at 50% 20%,#2a2150 0%,#151030 55%,#0b0816 100%)}
+.stage::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.5px);background-size:46px 46px;opacity:.12}
+.por{position:absolute;bottom:14%;height:84%;image-rendering:pixelated;-webkit-mask-image:linear-gradient(to bottom,#000 78%,transparent 99%);mask-image:linear-gradient(to bottom,#000 78%,transparent 99%);transition:filter .25s,transform .25s;transform-origin:bottom center}
+#pc{left:2%}
+#pn{right:0}
+.por.dim{filter:brightness(.45) saturate(.6);transform:scale(.97)}
+.dlg{position:absolute;left:50%;transform:translateX(-50%);bottom:4%;width:56%;min-height:21%;background:var(--panel);border:2px solid var(--line);border-radius:14px;
+  box-shadow:0 14px 44px rgba(0,0,0,.55);padding:1.9em 3% .9em;box-sizing:border-box;font-size:clamp(13px,1.9vw,25px);line-height:1.35}
+.plate{position:absolute;top:-1.2em;background:#1d1636;border:2px solid var(--orange);border-radius:10px;padding:.1em .7em .25em}
+.plate b{display:block;letter-spacing:.08em;font-size:1.35em;font-family:'VT323',ui-monospace,monospace;font-weight:400;text-transform:uppercase;line-height:1}
+.plate i{display:block;font-style:normal;color:var(--orange);font-size:.6em;margin-top:2px}
+.plate.l{left:4%}.plate.r{right:4%;text-align:right}
+.next{position:absolute;right:3%;bottom:8%;color:var(--orange);animation:b 1s infinite}
+@keyframes b{50%{transform:translateY(3px)}}
+p.note{max-width:1280px;margin:10px auto;padding:0 16px;color:var(--muted);font-size:14px}
+</style></head><body>
+<div class="stage" id="stage">
+  <img class="por" id="pc" src="../assets/portraits/crystal.png" alt="">
+  <img class="por" id="pn" src="../assets/portraits/chris-niko.png" alt="">
+  <div class="dlg"><div class="plate l" id="plate"><b id="nm">Crystal</b><i id="tt">General Manager</i></div>
+    <div id="tx"></div><div class="next">▼</div></div>
+</div>
+<p class="note">Click the scene to step through sample lines. The speaker is lit; the listener dims.</p>
+<script>
+const LINES=[
+  ['c','Chris! There you are. The countdown starts any second.'],
+  ['n',"We're here! Niko's been ready since lunch."],
+  ['c',"Then let's go. Koi Bank is celebrating with us tonight."],
+  ['n','Niko, best behaviour. These are our favourite people.'],
+];
+let i=0;
+function show(){const[w,t]=LINES[i],isC=w==='c';
+  pc.classList.toggle('dim',!isC);pn.classList.toggle('dim',isC);
+  plate.className='plate '+(isC?'l':'r');nm.textContent=isC?'Crystal':'Chris';tt.textContent=isC?'General Manager':'& Niko';tx.textContent=t;}
+stage.onclick=()=>{i=(i+1)%LINES.length;show();};show();
+</script>
+</body></html>

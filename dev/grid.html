@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><title>Grid</title>
+<style>body{margin:0;background:#111}canvas{display:block;width:100vw;height:auto}</style>
+<canvas id="c"></canvas>
+<script>
+const q=new URLSearchParams(location.search),src=q.get('img')||'ref/nico.webp',step=+(q.get('step')||50);
+const im=new Image();im.onload=()=>{const c=document.getElementById('c');c.width=im.width;c.height=im.height;const g=c.getContext('2d');g.drawImage(im,0,0);
+  g.font='bold 12px monospace';for(let x=0;x<im.width;x+=step){g.strokeStyle=x%100?'rgba(255,0,255,.35)':'rgba(255,0,255,.8)';g.beginPath();g.moveTo(x+.5,0);g.lineTo(x+.5,im.height);g.stroke();if(x%100===0){g.fillStyle='#ff0';g.fillText(x,x+2,12);}}
+  for(let y=0;y<im.height;y+=step){g.strokeStyle=y%100?'rgba(0,255,255,.35)':'rgba(0,255,255,.8)';g.beginPath();g.moveTo(0,y+.5);g.lineTo(im.width,y+.5);g.stroke();if(y%100===0){g.fillStyle='#0ff';g.fillText(y,2,y-2);}}};
+im.src=src;
+</script>

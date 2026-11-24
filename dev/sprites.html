@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sprite Preview</title>
+<style>body{margin:0;background:#151030;color:#cfc8e6;font:14px ui-monospace,Menlo,monospace;padding:16px}
+canvas{image-rendering:pixelated;display:block}#out{display:flex;flex-direction:column;gap:6px}
+.row{display:flex;align-items:flex-end;gap:10px;background:#46566e;padding:8px 10px;border-radius:8px}
+.row b{width:110px;color:#fff;font-weight:600}</style></head><body>
+<div id="out"></div>
+<script src="sprites.js"></script>
+<script>
+const L={
+  'Chris':{id:'ch',skin:'#f0c4a4',hair:'#3b2a20',style:'short',beard:'#6b4129',fullBeard:1,shirt:'#24356a',pants:'#2e3346',scarf:'#ff6a1a'},
+  'Crystal':{id:'cr',skin:'#efc09c',hair:'#231c22',style:'long',shirt:'#efe6d4',pants:'#3a3346',scarf:'#ff6a1a'},
+  'Nora':{id:'ni',skin:'#d9a47a',hair:'#2a1f22',style:'bun',shirt:'#d2453f',pants:'#5a3a4a',apron:'#f4efe6'},
+  'Gus':{id:'os',skin:'#c98e65',hair:'#8d8d99',style:'bald',hat:'cap',hatC:'#3f7d4e',beard:'#d8d8e0',shirt:'#3e8a86',pants:'#5b4a3a'},
+  'Milo (kid)':{id:'jj',kid:1,skin:'#d8a07a',hair:'#1f1a24',style:'short',shirt:'#f2c84b',pants:'#3f6fb5'},
+  'Ben':{id:'bn',skin:'#b97b55',hair:'#1f1a24',style:'short',shirt:'#e9e9ef',pants:'#4a5a7a',towel:'#ff7a7a'},
+  'Grandma Pearl':{id:'lo',skin:'#e0b08c',hair:'#d8d8e2',style:'bun',glasses:1,shirt:'#9b59b6',pants:'#6a3f86',skirt:1},
+  'Dex':{id:'dx',skin:'#f0c9a8',hair:'#c46a3a',style:'short',hat:'beanie',hatC:'#7fc4e8',hatB:'#fff',shirt:'#5aa0d0',pants:'#2f3b5a',scarf:'#fff'},
+  'Staff (spiky)':{id:'s1',skin:'#8d5a3b',hair:'#1f1a24',style:'spiky',shirt:'#ff7a2e',pants:'#33304a'},
+};
+const S=3,out=document.getElementById('out');
+const put=(row,cv)=>{const c=document.createElement('canvas');c.width=cv.width*S;c.height=cv.height*S;const g=c.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(cv,0,0,c.width,c.height);row.append(c);};
+for(const[name,o]of Object.entries(L)){const row=document.createElement('div');row.className='row';row.innerHTML=`<b>${name}</b>`;
+  for(const[d,f]of[['down',0],['down',1],['down',2],['down',3],['up',0],['right',0],['right',1],['left',0]])put(row,SPRITES.humanSprite(o,d,f));out.append(row);}
+const row=document.createElement('div');row.className='row';row.innerHTML='<b>Niko</b>';for(const cv of[...SPRITES.NICO,SPRITES.NICO_L[0]])put(row,cv);out.append(row);
+</script></body></html>

@@ -81,13 +81,13 @@ Every spoken line can be voiced. Until clips are added, characters babble instea
 
 ## Latest additions
 - **Crystal** replaces Rio as Chris's coworker (long auburn hair with side-swept bangs, orange Tuncarp hoodie). Her character id in code is still `rio`.
-- **Nico**, Chris's rust-brown doberman, trots right behind him (the gifts line up behind Nico). Every 6–13 s while you play he gives a deep woof with a little "ARF!" over his head (`nico` effect in `vo/sfx.json`).
+- **Niko**, Chris's rust-brown doberman, trots right behind him (the gifts line up behind Niko). Every 6–13 s while you play he gives a deep woof with a little "ARF!" over his head (`nico` effect in `vo/sfx.json`).
 - **Beach:** the south edge of the map is now sand with palms and a bangka (outrigger boat), then the sea, with foam rolling in along the shore.
 - **Numbers** (clock, gift counts, 2027 in the letter) use the VT323 font, which has clearer digits than Pixelify Sans.
 - **Footsteps:** about 4 per second, quieter and shorter.
 
 ## Voice (latest)
-- **Recorded voice-over removed.** Characters speak in a cute "meep" babble synthesised in code: a soft tone opens from a muffled "m" into a bright "ee" with a small pitch bounce. Each character keeps their own register, and the letters pick pentatonic notes, so each line always chatters the same tune. The ElevenLabs scripts in vo/ are kept; run node vo/generate.mjs to bring voices back. Biscuit, the cat and Nico still use their sound effects.
+- **Recorded voice-over removed.** Characters speak in a cute "meep" babble synthesised in code: a soft tone opens from a muffled "m" into a bright "ee" with a small pitch bounce. Each character keeps their own register, and the letters pick pentatonic notes, so each line always chatters the same tune. The ElevenLabs scripts in vo/ are kept; run node vo/generate.mjs to bring voices back. Biscuit, the cat and Niko still use their sound effects.
 - **Crystal** is the General Manager (her title in the dialogue name plate).
 
 ## Opening (frontloaded thank-you)

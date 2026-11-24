@@ -6,3 +6,6 @@ vo/.env
 .DS_Store
 node_modules/
 .claude/
+
+# reference photos of real people (keep out of the repo)
+dev/ref/
