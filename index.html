@@ -1290,7 +1290,7 @@ async function finale(){
   // the gifts hop under the tree, each with its little label
   for(let i=0;i<gifts.length;i++){const g=followers[i]||gifts[i];g.state='script';const tx=Math.round(352+(i-1.5)*16),ty=267-(i===1||i===2?3:0);sfx.hop(i);await hopTo(g,tx,ty,.22,10);floatText(tx,ty-20,TAGS[g.idx],'#ffd166');sfx.lights(i);await wait(560);}
   // 1) THANK YOU, with fireworks
-  sfx.midnight();finaleT=time;ambT=time;lightsSay('THANK YOU FOR 2026!',CLIENT||'');sfx.cheer();await bigVolley();fireworks=true;
+  sfx.midnight();finaleT=time;ambT=time;lightsSay('THANK YOU FOR THE 2026!',CLIENT||'');sfx.cheer();await bigVolley();fireworks=true;
   await wait(2600);marquee.text='';await wait(300);
   // 2) Crystal and Chris thank the client
   await say([
@@ -1301,7 +1301,7 @@ async function finale(){
   ],{duo:true});
   playS('nico',{vol:1.2});await wait(700);
   // 3) the video
-  const v=await card({kicker:'A holiday message from Tuncarp',title:`Thank you for <span class="num">2026</span>, <b>${esc(CLIENT||'friend')}</b>!`,media:videoMedia(),go:'Play again ↻',alt:'Keep exploring',wide:true});
+  const v=await card({kicker:'A holiday message from Tuncarp',title:`Thank you for the <span class="num">2026</span>, <b>${esc(CLIENT||'friend')}</b>!`,media:videoMedia(),go:'Play again ↻',alt:'Keep exploring',wide:true});
   $('#thxMedia').innerHTML='';                                    // stop the video when the card closes
   if(v==='go'){location.reload();return;}
   fireworks=false;marquee.text='';camFocus=null;mode='play';busy=false;
