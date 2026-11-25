@@ -231,7 +231,10 @@ h1{font-size:clamp(46px,min(12vw,calc(var(--k)*11)),200px)}
 #title .for{font-weight:700}
 #title .small{font-weight:500}
 #title .big{font-weight:800;letter-spacing:.02em}
-#title h1{font-family:'Alegreya Sans',system-ui,sans-serif;font-weight:800;line-height:.95;text-shadow:none;position:relative;font-size:clamp(52px,min(13vw,calc(var(--k)*12.5)),220px)}
+#title h1{font-family:'Alegreya Sans',system-ui,sans-serif;font-weight:800;line-height:.95;text-shadow:none;position:relative;font-size:clamp(46px,min(13vw,calc(var(--k)*12.5),15vh),220px)}
+/* breathing room: the logo never touches the top edge; if the card is taller than the window it starts below the gap instead of being cut off */
+#title{padding:clamp(28px,7vh,96px) 16px clamp(24px,5vh,72px);align-items:flex-start;overflow-y:auto}
+#title .tcard{margin:auto 0}
 .fx{position:relative;display:inline-block;isolation:isolate}
 .fx>b{text-shadow:none;font-weight:inherit;background:linear-gradient(180deg,#fff6d6 0 38%,#ffd166 38% 70%,#ff8a2e 70%);-webkit-background-clip:text;background-clip:text;color:transparent;position:relative}
 .fx>b::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 18%,rgba(255,255,255,.5) 26%,transparent 34%,transparent 58%,rgba(255,255,255,.35) 63%,transparent 68%);-webkit-background-clip:text;background-clip:text;color:transparent;pointer-events:none}
