@@ -1,9 +1,8 @@
 #!/bin/sh
-# Rebuild the dialogue portraits from the generated source art.
+# Rebuild the high-resolution dialogue portraits from the generated source art (1500x2000 -> 750x1000 WebP with alpha).
 # --holes: points inside white background pockets enclosed by hair (not reachable from the edges).
-cd "$(dirname "$0")/../.." || exit 1
+# After rebuilding, re-embed them in index.html (PORTRAIT_SRC).
+cd "$(dirname "$0")" || exit 1
 PY=${PY:-$HOME/.local/micromamba/envs/video/bin/python3}
-$PY -I dev/tools/pixelize.py assets/portraits/src/crystal.webp assets/portraits/crystal.png \
-  --holes 1221,714
-$PY -I dev/tools/pixelize.py assets/portraits/src/chris-niko.webp assets/portraits/chris-niko.png \
-  --holes 664,76
+$PY hires_portrait.py ../../assets/portraits/src/crystal.webp ../../assets/portraits/crystal.webp --holes 1221,714
+$PY hires_portrait.py ../../assets/portraits/src/chris-niko.webp ../../assets/portraits/chris-niko.webp --holes 664,76

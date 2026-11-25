@@ -8,7 +8,7 @@ html,body{margin:0;background:#0b0816;color:var(--cream);font-family:'Pixelify S
 .stage{position:relative;width:min(100vw,1280px);aspect-ratio:16/9;margin:0 auto;overflow:hidden;cursor:pointer;user-select:none;
   background:radial-gradient(120% 90% at 50% 20%,#2a2150 0%,#151030 55%,#0b0816 100%)}
 .stage::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.5px);background-size:46px 46px;opacity:.12}
-.por{position:absolute;bottom:14%;height:84%;image-rendering:pixelated;-webkit-mask-image:linear-gradient(to bottom,#000 78%,transparent 99%);mask-image:linear-gradient(to bottom,#000 78%,transparent 99%);transition:filter .25s,transform .25s;transform-origin:bottom center}
+.por{position:absolute;bottom:14%;height:84%;-webkit-mask-image:linear-gradient(to bottom,#000 78%,transparent 99%);mask-image:linear-gradient(to bottom,#000 78%,transparent 99%);transition:filter .25s,transform .25s;transform-origin:bottom center}
 #pc{left:2%}
 #pn{right:0}
 .por.dim{filter:brightness(.45) saturate(.6);transform:scale(.97)}
@@ -23,8 +23,8 @@ html,body{margin:0;background:#0b0816;color:var(--cream);font-family:'Pixelify S
 p.note{max-width:1280px;margin:10px auto;padding:0 16px;color:var(--muted);font-size:14px}
 </style></head><body>
 <div class="stage" id="stage">
-  <img class="por" id="pc" src="../assets/portraits/crystal.png" alt="">
-  <img class="por" id="pn" src="../assets/portraits/chris-niko.png" alt="">
+  <img class="por" id="pc" src="../assets/portraits/crystal.webp" alt="">
+  <img class="por" id="pn" src="../assets/portraits/chris-niko.webp" alt="">
   <div class="dlg"><div class="plate l" id="plate"><b id="nm">Crystal</b><i id="tt"></i></div>
     <div id="tx"></div><div class="next">▼</div></div>
 </div>
