@@ -1333,7 +1333,7 @@ async function finale(){
   if(player.y<264){const sx=player.x<352?322:382;await walkTo(player,sx,player.y,110);await walkTo(player,sx,290,110);}
   await walkTo(player,352,290,110);player.dir='up';player.moving=false;
   // the gifts hop under the tree, each with its little label
-  for(let i=0;i<gifts.length;i++){const g=followers[i]||gifts[i];g.state='script';const tx=Math.round(352+(i-1.5)*16),ty=267-(i===1||i===2?3:0);sfx.hop(i);await hopTo(g,tx,ty,.22,10);floatText(352,207+i*15,TAGS[g.idx],'#ffd166',2.6);sfx.lights(i);await wait(560);}
+  for(let i=0;i<gifts.length;i++){const g=followers[i]||gifts[i];g.state='script';const tx=Math.round(352+(i-1.5)*16),ty=267-(i===1||i===2?3:0);sfx.hop(i);await hopTo(g,tx,ty,.22,10);floatText(tx,ty-20,TAGS[g.idx],'#ffd166');sfx.lights(i);await wait(560);}
   // 1) THANK YOU, with fireworks
   sfx.midnight();finaleT=time;ambT=time;lightsSay('THANK YOU FOR THE 2026!',CLIENT||'');sfx.cheer();await bigVolley();fireworks=true;
   await wait(2600);marquee.text='';await wait(300);
