@@ -219,6 +219,11 @@ h1{font-size:clamp(46px,min(12vw,calc(var(--k)*11)),200px)}
 #opener h2 .num{font-size:1em;line-height:inherit}
 #opener h2 b{font-weight:800}
 #thxGo,#thxAlt{font-weight:800;font-size:clamp(17px,calc(var(--k)*2),36px)}
+/* Niko's ARF! bubbles in the finale */
+.arf{position:fixed;z-index:3;transform:translate(-50%,-50%) rotate(var(--rot,0deg));font-family:'Press Start 2P',ui-monospace,monospace;font-size:clamp(14px,calc(var(--k)*2.4),44px);color:#fff6e6;pointer-events:none;white-space:nowrap;
+  text-shadow:3px 0 0 #1a1024,-3px 0 0 #1a1024,0 3px 0 #1a1024,0 -3px 0 #1a1024,3px 3px 0 #1a1024,-3px 3px 0 #1a1024,5px 5px 0 rgba(0,0,0,.35);animation:arfPop 1.05s ease-out forwards}
+@keyframes arfPop{0%{opacity:0;scale:.3}14%{opacity:1;scale:1.2}26%{scale:1}70%{opacity:1;translate:0 -18%}100%{opacity:0;translate:0 -70%}}
+@media (prefers-reduced-motion:reduce){.arf{animation:none;opacity:1}}
 </style>
 </head>
 <body>
@@ -1044,12 +1049,27 @@ duoL.src=PORTRAIT_SRC.rio;duoR.src=PORTRAIT_SRC.chris;
 function duoOn(on,only=null){dialog.duo=on;duoL.style.display=only&&only!=='rio'?'none':'';duoR.style.display=only&&only!=='chris'?'none':'';dlgEl.classList.toggle('duo',on);dplateEl.classList.remove('r');
   if(on){duoEl.classList.remove('hidden');for(const im of[duoL,duoR]){im.style.animation='none';void im.offsetWidth;im.style.animation='';}requestAnimationFrame(()=>duoEl.classList.add('on'));}
   else{duoEl.classList.remove('on');setTimeout(()=>{if(!dialog.duo)duoEl.classList.add('hidden');},360);}}
+/* Niko answers "Niko, hit play!": once the line has finished, two ARF! bubbles pop over his head
+   in the Chris + Niko portrait, each with a bark and a little hop of the portrait */
+function nikoArf(l){
+  const NIKO={x:.22,y:.5};                                           // Niko's head in chris-niko.webp, as a fraction of the picture
+  const bark=i=>{if(dialog.cur!==l)return;                           // skipped ahead: stay quiet
+    if(!playS('nico',{vol:1.1,rate:i?1.08:.96}))playS('bark',{vol:1,rate:i?.8:.72});
+    const r=duoR.getBoundingClientRect();if(!r.width)return;
+    const el=document.createElement('div');el.className='arf';el.textContent='ARF!';
+    el.style.left=(r.left+r.width*(NIKO.x+(i?.17:-.09)))+'px';el.style.top=(r.top+r.height*(NIKO.y-(i?.1:.0)))+'px';el.style.setProperty('--rot',i?'8deg':'-8deg');
+    duoEl.appendChild(el);setTimeout(()=>el.remove(),1100);
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)duoR.animate([{translate:'0 0'},{translate:'0 -7px'},{translate:'0 0'}],{duration:200,easing:'ease-out'});};
+  const whenSaid=()=>{if(dialog.cur!==l)return;if(dialog.shown<l.text.length){setTimeout(whenSaid,80);return;}
+    setTimeout(()=>bark(0),250);setTimeout(()=>bark(1),650);};
+  whenSaid();
+}
 function say(lines,{duo=false}={}){return new Promise(res=>{dialog.queue=lines.slice();dialog.resolve=res;dialog.active=true;if(duo)duoOn(true,typeof duo==='string'?duo:null);nextLine();});}
 function L(who,text,vo){return{who,text,vo};} // vo: what the voice clip says when the text has a client name or a count in it
 function nextLine(){
   const l=dialog.queue.shift();
   if(!l){if(dialog.duo)duoOn(false);stopVoice();lastSpeaker=null;dialog.active=false;dialog.cur=null;dlgClosedAt=time;dlgEl.classList.add('hidden');const r=dialog.resolve;dialog.resolve=null;if(r)setTimeout(r,60);return;}
-  dialog.cur=l;dialog.shown=0;dialog.acc=0;const sp=SPK[l.who];dname.textContent=sp.name;
+  dialog.cur=l;dialog.shown=0;dialog.acc=0;if(l.fx)setTimeout(()=>l.fx(l),0);const sp=SPK[l.who];dname.textContent=sp.name;
   dtitle.textContent=sp.gift!=null?'The gift for '+LABELS[sp.gift]:(l.who==='rio'||l.who==='chris')?'':(TITLES[l.who]||'');   // Crystal and Chris: name only
   if(dialog.duo){const solo=duoL.style.display==='none'||duoR.style.display==='none';duoL.classList.toggle('dim',!solo&&l.who!=='rio');duoR.classList.toggle('dim',!solo&&l.who!=='chris');dplateEl.classList.toggle('r',l.who==='chris');lastSpeaker=l.who;}
   else if(l.who!==lastSpeaker){bctx.clearRect(0,0,BUST_W,BUST_H);bctx.drawImage(bustFor(l.who),0,0);bustEl.classList.remove('in');void bustEl.offsetWidth;bustEl.classList.add('in');lastSpeaker=l.who;}
@@ -1322,9 +1342,9 @@ async function finale(){
     L('rio',`You found all four, ${CLIENT||'friend'}!`,'You found all four!'),
     L('chris','Each one is a thank-you: for your trust, your support, every opportunity, and the success we share.'),
     L('rio',"We couldn't have asked for a better year together."),
-    L('chris',"And there's one more surprise. Niko, hit play!"),
+    {...L('chris',"And there's one more surprise. Niko, hit play!"),fx:nikoArf},   // Niko barks back
   ],{duo:true});
-  playS('nico',{vol:1.2});await wait(700);
+  await wait(350);
   // 3) the video
   const v=await card({kicker:'A holiday message from Tuncarp',title:`Thank you for the <span class="num">2026</span>, <b>${esc(CLIENT||'friend')}</b>!`,media:videoMedia(),go:'Play again ↻',alt:'Keep exploring',wide:true});
   $('#thxMedia').innerHTML='';                                    // stop the video when the card closes
