@@ -224,6 +224,27 @@ h1{font-size:clamp(46px,min(12vw,calc(var(--k)*11)),200px)}
   text-shadow:3px 0 0 #1a1024,-3px 0 0 #1a1024,0 3px 0 #1a1024,0 -3px 0 #1a1024,3px 3px 0 #1a1024,-3px 3px 0 #1a1024,5px 5px 0 rgba(0,0,0,.35);animation:arfPop 1.05s ease-out forwards}
 @keyframes arfPop{0%{opacity:0;scale:.3}14%{opacity:1;scale:1.2}26%{scale:1}70%{opacity:1;translate:0 -18%}100%{opacity:0;translate:0 -70%}}
 @media (prefers-reduced-motion:reduce){.arf{animation:none;opacity:1}}
+/* title screen: Alegreya Sans, with the greeting's sparkle style on "Runaway Presents" and a gold client name.
+   Each word is gradient text over a copy of itself (::before) that carries the soft warm outline and 3D edge. */
+#title .presents,#title .for,#title .small,#title .big{font-family:'Alegreya Sans',system-ui,sans-serif}
+#title .presents{font-weight:800;letter-spacing:.32em}
+#title .for{font-weight:700}
+#title .small{font-weight:500}
+#title .big{font-weight:800;letter-spacing:.02em}
+#title h1{font-family:'Alegreya Sans',system-ui,sans-serif;font-weight:800;line-height:.95;text-shadow:none;position:relative;font-size:clamp(52px,min(13vw,calc(var(--k)*12.5)),220px)}
+.fx{position:relative;display:inline-block;isolation:isolate}
+.fx>b{text-shadow:none;font-weight:inherit;background:linear-gradient(180deg,#fff6d6 0 38%,#ffd166 38% 70%,#ff8a2e 70%);-webkit-background-clip:text;background-clip:text;color:transparent;position:relative}
+.fx>b::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 18%,rgba(255,255,255,.5) 26%,transparent 34%,transparent 58%,rgba(255,255,255,.35) 63%,transparent 68%);-webkit-background-clip:text;background-clip:text;color:transparent;pointer-events:none}
+.fx::before{content:attr(data-t);position:absolute;left:0;right:0;top:0;z-index:-1;color:#5a2614;text-align:inherit;   /* same width as the word, so it wraps exactly like it */
+ 
+  text-shadow:.035em 0 0 #5a2614,-.035em 0 0 #5a2614,0 .035em 0 #5a2614,0 -.035em 0 #5a2614,.025em .025em 0 #5a2614,-.025em .025em 0 #5a2614,.025em -.025em 0 #5a2614,-.025em -.025em 0 #5a2614,
+  0 .05em 0 #b4561c,0 .07em 0 #b4561c,0 .09em 0 #4a1d10,0 .1em 0 #4a1d10,0 0 .5em rgba(255,92,2,.35)}
+.fx.name>b{background:linear-gradient(180deg,#ffe8a8 0 40%,#ffd166 40% 72%,#ffad4a 72%);-webkit-background-clip:text;background-clip:text}
+.fx.name::before{color:#3e2c3a;text-shadow:.04em 0 0 #3e2c3a,-.04em 0 0 #3e2c3a,0 .04em 0 #3e2c3a,0 -.04em 0 #3e2c3a,0 .06em 0 #8c5a2e,0 .08em 0 #3a2430}
+#forName{font-family:'Alegreya Sans',system-ui,sans-serif;font-weight:800;font-size:clamp(26px,min(8vw,calc(var(--k)*5.8)),116px);line-height:1.08;word-spacing:.1em}
+.tw{position:absolute;width:var(--s);height:var(--s);background:#fff8e2;clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);filter:drop-shadow(0 0 6px rgba(255,220,140,.95));animation:tw 1.9s ease-in-out infinite;z-index:2}
+@keyframes tw{0%,100%{transform:scale(.7);opacity:.75}50%{transform:scale(1.05);opacity:1}}
+@media (prefers-reduced-motion:reduce){.tw{animation:none}}
 </style>
 </head>
 <body>
@@ -264,7 +285,7 @@ h1{font-size:clamp(46px,min(12vw,calc(var(--k)*11)),200px)}
   <div class="tcard">
     <div class="logo" id="tlogo"></div>
     <div class="presents">presents</div>
-    <h1>Runaway<br>Presents</h1>
+    <h1 aria-label="Runaway Presents"><span class="fx" data-t="Runaway" aria-hidden="true"><b>Runaway</b><i class="tw" style="left:-.12em;top:-.02em;--s:.34em"></i><i class="tw" style="left:92%;top:.3em;--s:.22em;animation-delay:.7s"></i></span><br><span class="fx" data-t="Presents" aria-hidden="true"><b>Presents</b><i class="tw" style="left:55%;top:-.16em;--s:.2em;animation-delay:1.3s"></i><i class="tw" style="left:-.05em;top:.45em;--s:.18em;animation-delay:.4s"></i></span></h1>
     <p class="for" id="forline">A little holiday thank-you</p>
     <div id="forName" class="hidden"></div>
     <form id="nameForm" novalidate>
@@ -1678,7 +1699,7 @@ function loop(ts){const dt=Math.min(.05,(ts-lastTs)/1000||0);lastTs=ts;
   requestAnimationFrame(loop);}
 (async function boot(){try{document.fonts.load('16px "Press Start 2P"').then(()=>glyphCache.clear());}catch(e){}
   $('#tlogo').innerHTML=LOGO_SVG;$('#elogo').innerHTML=LOGO_SVG;
-  if(ROUTED){$('#forline').textContent='A little holiday thank-you for';$('#forName').textContent=ROUTED;$('#forName').classList.remove('hidden');
+  if(ROUTED){$('#forline').textContent='A little holiday thank-you for';$('#forName').innerHTML=`<span class="fx name" data-t="${esc(ROUTED)}"><b>${esc(ROUTED)}</b></span>`;$('#forName').classList.remove('hidden');
     document.title=`Happy holidays, ${ROUTED} · Tuncarp`;}
   $('#hint').textContent='A few minutes. Sound on.';
   if(!IS_TOUCH)setTimeout(()=>$('#startBtn').focus({preventScroll:true}),300);
