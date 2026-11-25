@@ -12,3 +12,6 @@ dev/ref/
 
 # exported archives
 *.zip
+
+# generated emails (rebuild with: python3 edm/build.py --base <host>)
+edm/out/

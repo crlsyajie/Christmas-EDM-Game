@@ -35,6 +35,16 @@ Send `https://<your-domain>/<link>`:
 - **Hosting:** host the game at the root of a domain or subdomain (e.g. `holidays.tuncarp.com/aldar`). Netlify reads `_redirects` and Vercel reads `vercel.json`, so company links work there with no extra setup. On a host without rewrites (S3, GitHub Pages), use `/?for=aldar` or `/#aldar` instead, which work anywhere.
 - Locally: `node serve.cjs`, then open http://localhost:8765/aldar.
 
+## Email (EDM)
+Email apps (Gmail, Outlook, Yahoo, Apple Mail) block scripts, so the game can't run inside the email. The email is the invitation: a looping GIF of the HAPPY HOLIDAYS greeting and a **Play your holiday gift** button, both linking to the client's own route.
+
+- `edm/template.html`: the email (600px, table layout, Outlook-safe VML button, phone layout, dark design, Alegreya Sans with a Trebuchet fallback where web fonts are blocked). Placeholders: `{{CLIENT_NAME}}`, `{{PLAY_URL}}`, `{{ASSET_BASE}}`.
+- `edm/hero.gif`: 600×338, about 3 seconds, 833 KB. The first frame is the full greeting, so Outlook on Windows (which shows only the first frame) still gets a finished image.
+- `edm/tuncarp-logo.png`: the logo as a PNG (email apps don't show SVG).
+- **Build the 19 emails:** `python3 edm/build.py --base https://<where-the-game-is-hosted>`. It writes `edm/out/<slug>.html` (one email per client) and `edm/out/links.csv` (client, link, subject, preview text) for mail-merge tools. `edm/out/` is not committed; rebuild it after choosing the host.
+- The GIF and logo load from `<host>/edm/`, so publish the `edm` folder with the game.
+- Before sending, send a test to yourself in Gmail and Outlook (or use Litmus / Email on Acid).
+
 ## One site for all clients (old: typed name)
 Every client gets the same link. The title screen asks for the company name, and the game won't start without one. That name goes into Rio's lines and into the letter ("Dear Koi Bank,"). The browser remembers it for replays.
 
@@ -46,7 +56,7 @@ Every client gets the same link. The title screen asks for the company name, and
 `node serve.cjs` → http://localhost:8765 (Python is not installed on this Mac).
 
 ## Hosting
-Any static host works (Netlify, Vercel, S3, Tuncarp's own site). Upload `index.html` only. It loads the Pixelify Sans font from Google Fonts and falls back to monospace when offline.
+Any static host works (Netlify, Vercel, S3, Tuncarp's own site). Upload `index.html` (the whole game), `_redirects` / `vercel.json` (company links) and the `edm` folder (the email's GIF and logo). Fonts load from Google Fonts with system fallbacks.
 
 ## Map
 - Plaza + big tree (centre), Tuncarp office (north), where Rio gives the brief
