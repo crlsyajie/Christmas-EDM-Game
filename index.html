@@ -1235,7 +1235,7 @@ function drawGetFront(){if(!getFX)return;const a=time-getFX.t0,k=Math.min(1,a*6)
   b.fillRect(x-5,y-6,2,1);b.fillRect(x-6,y-5,1,2);}
 async function collect(i){
   const g=gifts[i];if(g.found)return;g.found=true;g.dangle=false;g.sortY=undefined;found++;setClock(`12:0${found} AM`);sfx.pickup();
-  floatText(g.x,g.y-22,'+1 '+TAGS[i],'#ffd166');slotCv[i].classList.add('got');
+  floatText(g.x,g.y-40,'+1 '+TAGS[i],'#ffd166');   // above the glow streakslotCv[i].classList.add('got');
   if(found<gifts.length)toast(`The gift for ${LABELS[i]} · ${found}/${gifts.length}`,1800);else toast('All four! Bring them to the tree.',3000);
   if(i===1){const tx=player.x>226?206:246;hopTo(dog,tx,393,.3,6);}   // Biscuit hops to the side away from the player
   if(i===2){LOOKS.ben.sleep=false;ben.dir='down';}
@@ -1333,7 +1333,7 @@ async function finale(){
   if(player.y<264){const sx=player.x<352?322:382;await walkTo(player,sx,player.y,110);await walkTo(player,sx,290,110);}
   await walkTo(player,352,290,110);player.dir='up';player.moving=false;
   // the gifts hop under the tree, each with its little label
-  for(let i=0;i<gifts.length;i++){const g=followers[i]||gifts[i];g.state='script';const tx=Math.round(352+(i-1.5)*16),ty=267-(i===1||i===2?3:0);sfx.hop(i);await hopTo(g,tx,ty,.22,10);floatText(tx,ty-20,TAGS[g.idx],'#ffd166');sfx.lights(i);await wait(560);}
+  for(let i=0;i<gifts.length;i++){const g=followers[i]||gifts[i];g.state='script';const tx=Math.round(352+(i-1.5)*16),ty=267-(i===1||i===2?3:0);sfx.hop(i);await hopTo(g,tx,ty,.22,10);floatText(352,207+i*15,TAGS[g.idx],'#ffd166',2.6);sfx.lights(i);await wait(560);}
   // 1) THANK YOU, with fireworks
   sfx.midnight();finaleT=time;ambT=time;lightsSay('THANK YOU FOR THE 2026!',CLIENT||'');sfx.cheer();await bigVolley();fireworks=true;
   await wait(2600);marquee.text='';await wait(300);
@@ -1394,7 +1394,17 @@ function glyphCv(ch,k,style){const key=ch+'|'+k+'|'+style;if(glyphCache.has(key)
   const c=mk(W+sh,H+sh),cg=c.getContext('2d');cg.drawImage(sil,sh,sh);cg.drawImage(m,0,0);glyphCache.set(key,c);return c;}
 const textW=(str,k)=>str.length*8*k;
 // small labels in the world (gift words like +1 TRUST) in the same pixel title font
-function drawWorldLabel(str,cx,y,alpha=1){str=normT(str);let x=Math.round(cx-textW(str,1)/2);b.globalAlpha=alpha;for(const ch of str){if(ch!==' ')b.drawImage(glyphCv(ch,1,'head'),x-1,Math.round(y)-1);x+=8;}b.globalAlpha=1;}   // Press Start 2P is monospaced on an 8px grid
+/* floating words (+1 TRUST, the gift labels under the tree, ARF!): Alegreya Sans in their colour with a dark outline,
+   drawn on the full-resolution screen after the pixel scene is scaled up, so they stay sharp and readable over the gift glow */
+const labelQ=[];
+function drawLabels(x0,y0,s){if(!labelQ.length)return;const size=Math.round(8*s*1.55);
+  ctx.save();ctx.font=`800 ${size}px 'Alegreya Sans',system-ui,sans-serif`;ctx.textAlign='center';ctx.textBaseline='top';ctx.lineJoin='round';ctx.lineWidth=Math.max(3,size*.2);ctx.strokeStyle='#1a1024';
+  for(const L of labelQ){const hw=ctx.measureText(L.txt).width/2+size*.3,x=Math.max(hw,Math.min(cvs.width-hw,(L.x-x0)*s)),y=(L.y-y0)*s-size*.25;ctx.globalAlpha=Math.max(0,Math.min(1,L.a));   // never off the screen edge
+    let fill=L.col;
+    if(L.col==='#ffd166'){const m=ctx.measureText(L.txt),top=y-m.actualBoundingBoxAscent,bot=y+m.actualBoundingBoxDescent,g=ctx.createLinearGradient(0,top,0,bot),B=TBANDS.head;   // the title's cream > gold > orange bands
+      B.forEach(([t,c],i)=>{g.addColorStop(t,c);g.addColorStop(i+1<B.length?B[i+1][0]-.001:1,c);});fill=g;}
+    ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillText(L.txt,x+size*.07,y+size*.09);ctx.strokeText(L.txt,x,y);ctx.fillStyle=fill;ctx.fillText(L.txt,x,y);}
+  ctx.restore();}
 function drawPixLine(str,cx,y,k,style,age,stagger=.045){let x=Math.round(cx-textW(str,k)/2);
   for(let i=0;i<str.length;i++){const ch=str[i],t=age-i*stagger;
     if(ch!==' '&&t>0){const e=Math.min(1,t/.32),drop=Math.round(Math.pow(1-e,3)*-k*8),bounce=e<1?0:-Math.round(Math.max(0,Math.sin(Math.min(1,(t-.32)/.2)*Math.PI))*Math.max(1,k/3));
@@ -1584,7 +1594,7 @@ function render(){
   // bubble
   if(nearby&&!dialog.active){const bx=Math.round(nearby.x),by=Math.round(nearby.y-(nearby.kind==='gift'?20:nearby.kind==='dog'||nearby.kind==='cat'?16:27)+Math.sin(time*5)*1.5);b.fillStyle=INK;b.fillRect(bx-6,by-5,13,8);b.fillRect(bx-1,by+3,3,2);b.fillStyle='#fff4e0';b.fillRect(bx-5,by-4,11,6);b.fillRect(bx,by+2,1,2);b.fillStyle=INK;for(const o of[-3,0,3])b.fillRect(bx+o,by-1,1,1);}
   // floats
-  for(const f of floats){const k=f.t/f.dur;drawWorldLabel(f.txt,f.x,f.y-k*10-4,k>.75?(1-k)*4:1);}b.globalAlpha=1;
+  labelQ.length=0;{const t=b.getTransform();for(const f of floats){const k=f.t/f.dur;labelQ.push({txt:String(f.txt).toUpperCase(),col:f.col,x:f.x*t.a+t.e,y:(f.y-k*10-4)*t.d+t.f,a:k>.75?(1-k)*4:1});}}   // drawn sharp after the upscale (drawLabels)
   // pointer
   if(HUNT&&mode==='play'&&!huntDone)drawPointer(cx,cy);
   b.setTransform(1,0,0,1,0,0);
@@ -1593,9 +1603,11 @@ function render(){
   drawTitles();
   // iris
   ctx.imageSmoothingEnabled=false;
+  let lx0=0,ly0=0,ls=SC*DPR;
   if(camZoom>1.002){const sw=VW/camZoom,sh=VH/camZoom,fx=player.x-cx,fy=player.y-16-cy;   // zoom in on the player (gift pickup)
-    ctx.drawImage(buf,clamp(fx-sw/2,0,VW-sw),clamp(fy-sh/2,0,VH-sh),sw,sh,0,0,VW*SC*DPR,VH*SC*DPR);}
+    lx0=clamp(fx-sw/2,0,VW-sw);ly0=clamp(fy-sh/2,0,VH-sh);ls=VW*SC*DPR/sw;ctx.drawImage(buf,lx0,ly0,sw,sh,0,0,VW*SC*DPR,VH*SC*DPR);}
   else ctx.drawImage(buf,0,0,VW*SC*DPR,VH*SC*DPR);
+  drawLabels(lx0,ly0,ls);
   const K=SC*DPR;
   drawFlash();
   if(iris.v<.995){const px=(player.x-cx)*K,py=(player.y-10-cy)*K,r=iris.v*Math.hypot(VW,VH)*K;ctx.fillStyle='#0b0918';ctx.beginPath();ctx.rect(0,0,cvs.width,cvs.height);ctx.arc(px,py,Math.max(0,r),0,Math.PI*2,true);ctx.fill('evenodd');}
