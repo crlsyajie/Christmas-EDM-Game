@@ -15,3 +15,6 @@ dev/ref/
 
 # generated emails (rebuild with: python3 edm/build.py --base <host>)
 edm/out/
+
+# Netlify build output (made by netlify.toml)
+site/

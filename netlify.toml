@@ -1,0 +1,20 @@
+# Netlify: publish only what the live site needs. The game is one self-contained file
+# (voices, sounds, portraits and logos are embedded), plus the company-link rewrites and
+# the email's GIF and logo. Art tools, voice scripts and comparison sheets stay private.
+[build]
+  command = "rm -rf site && mkdir -p site/edm && cp index.html _redirects site/ && cp edm/hero.gif edm/tuncarp-logo.png site/edm/"
+  publish = "site"
+
+# Keep the client pages out of search engines.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Content-Type-Options = "nosniff"
+
+# The email images rarely change: let inboxes and browsers cache them for a day.
+[[headers]]
+  for = "/edm/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
