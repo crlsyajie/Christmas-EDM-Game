@@ -5,7 +5,7 @@ A ~20-second, single-file, 2D pixel game for Tuncarp's clients. It runs on phone
 **Story:** You start at the snow machine, where Dex tells his fake-snow joke and sends you to the front of the office. There Rio explains: Someone typed "wrap the thank-you gifts for {client}" into Workroom. It made five presents, and the presents grew legs. Walk into them around town (no stopping to talk) and bring them to the plaza tree before midnight. The townsfolk still have optional lines if you talk to them. Each present is a thank-you: trust, patience, feedback, support, big ideas. The game ends on a personal letter from Tuncarp.
 
 ## Links per company (no typing needed)
-**Live:** https://tuncarp-holiday-greeting.netlify.app (Netlify, free plan, auto-deploys every push to `main`; `netlify.toml` publishes only the game, `_redirects` and the email images). Example: https://tuncarp-holiday-greeting.netlify.app/aldar
+**Live:** https://tuncarp-mighty-holiday-action.netlify.app (Netlify, free plan, auto-deploys every push to `main`; `netlify.toml` publishes only the game, `_redirects` and the email images). Example: https://tuncarp-holiday-greeting.netlify.app/aldar
 
 Each company gets its own link, and the home screen shows their name as a banner. There is no text box any more.
 Send `https://<your-domain>/<link>`:
