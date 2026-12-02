@@ -22,6 +22,7 @@ CLIENTS = [  # (name shown in the email, route slug) - same 19 companies as the 
     ("Mission+", "mission-plus"), ("This is Definition", "this-is-definition"), ("Omnicom", "omnicom"),
     ("Battenhall", "battenhall"), ("BoniPrime", "boniprime"), ("Loft Spaces", "loft-spaces"),
     ("A&R Biz", "ar-biz"), ("Waystone", "waystone"), ("Yumami PH", "yumami-ph"),
+    ("Fore Management", "fore-management"),
 ]
 SUBJECT = "A little holiday thank-you for {name} \U0001F381"
 PREVIEW = "Four gifts ran away. Help Niko catch them: a two-minute holiday thank-you for {name}."

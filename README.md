@@ -31,6 +31,7 @@ Send `https://<your-domain>/<link>`:
 | A&R Biz | `/ar-biz` |
 | Waystone | `/waystone` |
 | Yumami PH | `/yumami-ph` |
+| Fore Management | `/fore-management` |
 
 - Capitals and spacing don't matter (`/Aldar`, `/aldar`, `/publicisjapan` all work). A name that isn't on the list still works: `/koi-bank` shows "Koi Bank".
 - The bare address `/` plays a generic version with no company name.

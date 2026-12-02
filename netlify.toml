@@ -1,8 +1,8 @@
 # Netlify: publish only what the live site needs. The game is one self-contained file
-# (voices, sounds, portraits and logos are embedded), plus the company-link rewrites and
+# (voices, sounds, portraits and logos are embedded), plus the background music, the company-link rewrites and
 # the email's GIF and logo. Art tools, voice scripts and comparison sheets stay private.
 [build]
-  command = "rm -rf site && mkdir -p site/edm && cp index.html _redirects site/ && cp edm/hero.gif edm/tuncarp-logo.png site/edm/"
+  command = "rm -rf site && mkdir -p site/edm && cp index.html _redirects site/ && cp -r music site/ && cp edm/hero.gif edm/tuncarp-logo.png site/edm/"
   publish = "site"
 
 # Keep the client pages out of search engines.
