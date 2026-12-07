@@ -183,17 +183,19 @@ body{font-family:'Pixelify Sans',ui-monospace,Menlo,monospace;color:var(--cream)
 #opener .thx.finale #thxMedia .soon b i{margin-left:9%;border-left:clamp(20px,calc(var(--k)*2.3),34px) solid #141022;border-top:clamp(13px,calc(var(--k)*1.45),22px) solid transparent;border-bottom:clamp(13px,calc(var(--k)*1.45),22px) solid transparent}
 #opener .thx.finale #thxMedia .soon span{bottom:7%;font-weight:700;color:#fff4e0;text-shadow:0 2px 8px rgba(0,0,0,.6)}
 @keyframes playPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,179,71,.45),0 0 30px rgba(255,179,71,.5)}50%{box-shadow:0 0 0 14px rgba(255,179,71,0),0 0 50px rgba(255,179,71,.8)}}
-#opener .thx.finale #thxBody{max-width:32em;margin:.2em auto .9em;font-size:clamp(16px,calc(var(--k)*1.95),28px);font-weight:600;line-height:1.42;color:#fff4e0}
+#opener .thx.finale #thxBody{max-width:30em;margin:.2em auto .9em;font-size:clamp(18px,calc(var(--k)*2.6),38px);font-weight:600;line-height:1.42;color:#fff4e0}
 #opener .thx.finale #thxExtra .pu-k{display:flex;align-items:center;gap:.9em;font:800 clamp(12px,calc(var(--k)*1.4),20px)/1 'Alegreya Sans',system-ui,sans-serif;letter-spacing:.3em;color:var(--gold);margin:0 0 .9em}
 #opener .thx.finale #thxExtra .pu-k::before,#opener .thx.finale #thxExtra .pu-k::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(255,179,71,.6),transparent)}
-#opener .thx.finale #thxExtra .pu-row{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,calc(var(--k)*1.3),18px)}
+#opener .thx.finale #thxExtra .pu-row{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,calc(var(--k)*1.3),18px);max-width:min(100%,calc(var(--k)*44));margin:0 auto}
 #opener .thx.finale #thxExtra .pu-chip{flex-direction:column;justify-content:flex-start;gap:.6em;max-width:none;padding:clamp(10px,calc(var(--k)*1.3),18px) 6px clamp(9px,calc(var(--k)*1.1),14px);border:1.5px solid color-mix(in srgb,var(--c) 45%,transparent);border-top:3px solid var(--c);border-radius:12px;
   background:linear-gradient(180deg,color-mix(in srgb,var(--c) 16%,transparent),rgba(255,255,255,.02));box-shadow:0 8px 20px rgba(0,0,0,.3),0 0 20px color-mix(in srgb,var(--c) 18%,transparent);font:400 clamp(15px,calc(var(--k)*1.9),26px)/1.05 'Bangers','Alegreya Sans',sans-serif;letter-spacing:.04em;color:#fff4e0}
 #opener .thx.finale #thxExtra .pu-chip canvas{width:clamp(34px,calc(var(--k)*4.6),64px);filter:drop-shadow(0 0 10px var(--c)) drop-shadow(0 0 3px var(--c));animation:tBob 1.8s ease-in-out infinite}
 #opener .thx.finale #thxExtra .pu-chip:nth-child(2) canvas{animation-delay:.2s}#opener .thx.finale #thxExtra .pu-chip:nth-child(3) canvas{animation-delay:.4s}#opener .thx.finale #thxExtra .pu-chip:nth-child(4) canvas{animation-delay:.6s}
 #opener .thx.finale .thx-btns{margin-top:clamp(14px,2.4vh,26px)}
+#opener .thx.finale #thxExtra .pu-chip{justify-content:center;padding:clamp(8px,calc(var(--k)*1.1),16px) 6px}#opener .thx.finale #thxExtra .pu-chip canvas{width:clamp(30px,calc(var(--k)*3.6),52px)}
 #opener .thx.finale #thxGo{position:relative;overflow:hidden;animation:tPulse 1.8s ease-in-out infinite}
-@media (max-width:560px){#opener .thx.finale #thxExtra .pu-row{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){#opener .thx.finale #thxExtra .pu-row{grid-template-columns:repeat(4,1fr);gap:8px;max-width:min(100%,270px)}#opener .thx.finale #thxExtra .pu-chip{padding:9px 2px;border-radius:10px}#opener .thx.finale #thxExtra .pu-chip canvas{width:32px}#opener .thx.finale .thx-btns{flex-wrap:nowrap;gap:10px}#opener .thx.finale .thx-btns button{flex:1 1 0;min-width:0;max-width:200px;white-space:nowrap;padding-left:.7em;padding-right:.7em}}
+@media (max-width:640px) and (orientation:portrait){#opener{padding:max(24px,calc(env(safe-area-inset-top,0px) + 12px)) 14px max(24px,calc(env(safe-area-inset-bottom,0px) + 16px))}}
 @media (prefers-reduced-motion:reduce){#opener .thx.finale *,#opener .thx.finale::before,#opener .thx.finale::after{animation:none!important}}
 
 /* PERFECT!: strobing rainbow, confetti, a bigger wobbling stamp and a shaking plate */
@@ -782,6 +784,8 @@ function vnoise(x,y){const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,s=t
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+/* one .fx span per word: the outline layer is a copy of the text, and Safari won't wrap that copy the way it wraps the word, so nothing is allowed to wrap inside a span */
+function fxWords(text,cls='',sparkle=false){const w=String(text).split(/\s+/).filter(Boolean);return w.map((x,k)=>`<span class="fx${cls?' '+cls:''}" data-t="${esc(x)}"><b>${esc(x)}</b>${sparkle&&k===w.length-1?'<i class="tw" style="left:96%;top:.1em;--s:.26em"></i>':''}</span>`).join(' ');}
 function outline(cv,col=INK){const g=cv.getContext('2d'),w=cv.width,h=cv.height,d=g.getImageData(0,0,w,h),a=d.data,o=new Uint8ClampedArray(a),[r,gg,b]=hex(col);
   const op=(x,y)=>x>=0&&y>=0&&x<w&&y<h&&a[(y*w+x)*4+3]>0;
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4;if(a[i+3])continue;if(op(x-1,y)||op(x+1,y)||op(x,y-1)||op(x,y+1)){o[i]=r;o[i+1]=gg;o[i+2]=b;o[i+3]=255;}}
@@ -2163,8 +2167,8 @@ async function finale(){
     L('chris','And your 2027 is officially powered up.'),
   ],{duo:true});
   await wait(300);
-  const v=await card({kicker:'From all of us at Tuncarp',cls:'finale',title:`<span class="fx" data-t="Thank you for 2026,"><b>Thank you for 2026,</b></span><br><span class="fx name" data-t="${esc(CLIENT||'friend')}!"><b>${esc(CLIENT||'friend')}!</b><i class="tw" style="left:96%;top:.1em;--s:.26em"></i></span>`,
-    body:'For your trust, collaboration and support this year. We loved building with you, and we wish you a joyful holiday season and a bright 2027.',media:videoMedia(),extra:powerList(),go:'Play again ↻',alt:'Keep exploring',wide:true});
+  const v=await card({kicker:'From all of us at Tuncarp',cls:'finale',title:fxWords('Thank you for 2026,')+'<br>'+fxWords((CLIENT||'friend')+'!','name',true),
+    body:'For your trust, collaboration and support this year. We loved building with you, and we wish you a joyful holiday season and a bright 2027.',media:videoMedia(),extra:powerList(),go:'Replay',alt:'Explore',wide:true});
   $('#thxMedia').innerHTML='';
   if(v==='go'){location.reload();return;}
   await banner({kick:`Happy holidays, ${CLIENT||'friend'}`,title:'SEE YOU IN 2027',col:'#ff5c02'});
@@ -2173,7 +2177,7 @@ async function finale(){
 }
 /* the four power-ups on the thank-you card */
 function powerList(){const d=document.createElement('div');d.className='pu-list';d.innerHTML='<div class="pu-k">Your power-ups for 2027</div>';const row=document.createElement('div');row.className='pu-row';
-  PU.forEach((p,i)=>{const c=document.createElement('div');c.className='pu-chip';c.style.setProperty('--c',p.col);const cv=mk(14,17);cv.getContext('2d').drawImage(giftSprite(i,0),0,0);c.appendChild(cv);const t=document.createElement('span');t.textContent=p.title;c.appendChild(t);row.appendChild(c);});
+  PU.forEach((p,i)=>{const c=document.createElement('div');c.className='pu-chip';c.style.setProperty('--c',p.col);const cv=mk(14,17);cv.getContext('2d').drawImage(giftSprite(i,0),0,0);c.appendChild(cv);c.title=p.title;c.setAttribute('role','img');c.setAttribute('aria-label',p.title);row.appendChild(c);});
   d.appendChild(row);return d;}
 /* GAME START / SEE YOU IN 2027: the card's lettering without the character, floating over the live town */
 function banner({kick='',title,sub='',col='#ff5c02',auto=0,sting=false}){return new Promise(res=>{
