@@ -13,8 +13,12 @@ dev/ref/
 # exported archives
 *.zip
 
-# generated emails (rebuild with: python3 edm/build.py --base <host>)
+# generated emails (rebuild with: python3 edm/build.py --base <host>, python3 edm/build_outlook.py)
 edm/out/
+edm/outlook/
+edm/for-cd/
+edm/*.eml
+edm/*-still.png
 
 # Netlify build output (made by netlify.toml)
 site/

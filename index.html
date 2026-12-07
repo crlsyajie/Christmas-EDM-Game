@@ -763,7 +763,7 @@ const CLIENTS=['Aldar','Wasl','Publicis PH','Publicis Japan','Valtech SG','Valte
   'Hyrewise','We are Boutique','SJ','Engine Service Design','Imerza'];
 const ROUTE_ALIASES={missionplus:'Mission+',arbiz:'A&R Biz',anr:'A&R Biz',publicisgroupejapan:'Publicis Japan',pgj:'Publicis Japan',yumami:'Yumami PH',definition:'This is Definition',hyrewise:'Hyrewise',boutique:'We are Boutique',weareboutique:'We are Boutique',sjgroup:'SJ',surbanajurong:'SJ',engine:'Engine Service Design',enginecx:'Engine Service Design',enginecxdesign:'Engine Service Design'};
 // The end card's video. Leave empty to show "coming soon"; set to an .mp4 URL, or a YouTube/Vimeo embed URL, when it's ready.
-const VIDEO_URL='';
+const VIDEO_URL='/video/team-greeting.mp4';
 const cleanName=v=>String(v||'').replace(/[<>]/g,'').replace(/\s+/g,' ').trim().slice(0,40);
 const canonName=v=>{const n=cleanName(v),k=n.toLowerCase();return CLIENTS.find(c=>c.toLowerCase()===k)||n;};
 let CLIENT='',WHO='our clients';
@@ -2226,7 +2226,12 @@ function card({kicker,title,body='',go,alt=null,media=null,wide=false,extra=null
 function videoMedia(){
   const u=VIDEO_URL.trim();
   if(!u){const d=document.createElement('div');d.className='soon';d.innerHTML='<em>Team video</em><b><i></i></b><span>Everyone at Tuncarp: "Happy holidays!"</span>';return d;}
-  if(/\.(mp4|webm|mov)(\?|$)/i.test(u)){const v=document.createElement('video');v.src=u;v.controls=true;v.playsInline=true;v.autoplay=true;return v;}
+  if(/\.(mp4|webm|mov)(\?|$)/i.test(u)){const v=document.createElement('video');v.src=u;v.poster=u.replace(/\.\w+(\?.*)?$/,'.jpg');v.controls=true;v.playsInline=true;v.autoplay=true;v.muted=muted;
+    // the music dips while the team talks, and comes back when the video pauses or ends
+    const duck=(on)=>{if(AC&&musicG)musicG.gain.setTargetAtTime(on?MUSIC_VOL*.15:MUSIC_VOL,AC.currentTime,.3);};
+    v.addEventListener('play',()=>duck(true));v.addEventListener('pause',()=>duck(false));v.addEventListener('ended',()=>duck(false));
+    v.addEventListener('loadeddata',()=>{const p=v.play();if(p)p.catch(()=>{v.muted=true;v.play().catch(()=>{});});},{once:true});
+    return v;}
   const f=document.createElement('iframe');f.src=u;f.allow='autoplay; fullscreen; picture-in-picture';f.allowFullscreen=true;f.title='A video message from Tuncarp';return f;
 }
 function burst(x,y,c=BULBS[Math.random()*5|0],n=46,sp=1){sfx.boom();for(let i=0;i<n;i++){const a=Math.random()*6.283,s=(20+Math.random()*48)*sp;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1.3*sp,max:1.3*sp,type:'fw',col:c,g:26});}}

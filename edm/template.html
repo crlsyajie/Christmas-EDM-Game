@@ -5,35 +5,32 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="x-apple-disable-message-reformatting">
 <meta name="format-detection" content="telephone=no,address=no,email=no,date=no,url=no">
-<meta name="color-scheme" content="light dark">
-<meta name="supported-color-schemes" content="light dark">
-<title>A little holiday thank-you for {{CLIENT_NAME}}</title>
+<meta name="color-scheme" content="dark">
+<meta name="supported-color-schemes" content="dark">
+<title>Wishing you a mighty holiday. Action!</title>
 <!--[if mso]>
 <noscript><xml><o:OfficeDocumentSettings><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml></noscript>
-<style>td,th,div,p,a,h1{font-family:'Trebuchet MS',Arial,sans-serif !important;}</style>
+<style>td,th,div,p,a,h1,h2,span{font-family:'Trebuchet MS',Arial,sans-serif !important;}</style>
 <![endif]-->
 <!--[if !mso]><!-->
-<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700;800&family=Bangers&display=swap" rel="stylesheet">
 <!--<![endif]-->
 <style>
   body{margin:0;padding:0;width:100% !important;background:#120d24;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%}
   img{border:0;outline:none;text-decoration:none;-ms-interpolation-mode:bicubic;display:block}
   table{border-collapse:collapse;mso-table-lspace:0;mso-table-rspace:0}
   a{color:#ffd166}
-  .font{font-family:'Alegreya Sans','Trebuchet MS',Arial,sans-serif}
+  .hl{color:#ffd166}
   @media (max-width:620px){
     .wrap{width:100% !important}
     .pad{padding-left:22px !important;padding-right:22px !important}
-    .h1{font-size:21px !important;line-height:27px !important}
-    .name{font-size:34px !important;line-height:38px !important}
-    .body{font-size:17px !important;line-height:25px !important}
-    .btn a{display:block !important}
-  }
+    .body{font-size:17px !important;line-height:26px !important}
+      }
 </style>
 </head>
 <body style="margin:0;padding:0;background:#120d24" bgcolor="#120d24">
 <!-- Preheader: the grey preview line in the inbox list -->
-<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:#120d24;opacity:0">Four gifts ran away. Help Niko catch them: a two-minute holiday thank-you for {{CLIENT_NAME}}.&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;</div>
+<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:#120d24;opacity:0">Hi {{FIRST_NAME}}, thank you for this year. That's the short version.&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;</div>
 
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#120d24" style="background:#120d24">
 <tr><td align="center" style="padding:28px 10px 36px">
@@ -46,49 +43,43 @@
       <img src="{{ASSET_BASE}}/edm/tuncarp-logo.png" width="150" height="16" alt="Tuncarp" style="width:150px;height:auto;max-width:150px">
     </td></tr>
 
-    <!-- Card -->
-    <tr><td bgcolor="#1e1638" style="background:#1e1638;border:3px solid #ffd166;border-radius:8px;overflow:hidden">
+    <!-- The letter, on a night-sky card with the game's gold frame -->
+    <tr><td bgcolor="#1e1638" style="background:#1e1638;border:3px solid #ffd166;border-radius:10px">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
 
-        <!-- Hero GIF (first frame is the full greeting, so Outlook's still image works too) -->
-        <tr><td style="padding:0">
-          <a href="{{PLAY_URL}}" target="_blank" style="text-decoration:none">
-            <img src="{{ASSET_BASE}}/edm/hero.gif" width="594" alt="Happy holidays from Tuncarp. Tap to play your holiday gift." style="width:100%;max-width:594px;height:auto;border-radius:5px 5px 0 0;color:#ffd166;font-family:'Trebuchet MS',Arial,sans-serif;font-size:18px">
+        <!-- Opening -->
+        <tr><td class="pad" style="padding:34px 44px 8px">
+          <p class="body" style="margin:0 0 16px;font-family:'Alegreya Sans','Trebuchet MS',Arial,sans-serif;font-size:19px;line-height:28px;font-weight:500;color:#fff4e0">Hi {{FIRST_NAME}},</p>
+          <p class="body" style="margin:0 0 16px;font-family:'Alegreya Sans','Trebuchet MS',Arial,sans-serif;font-size:19px;line-height:28px;font-weight:500;color:#fff4e0">Thank you for this year. That's the short version.</p>
+          <p class="body" style="margin:0;font-family:'Alegreya Sans','Trebuchet MS',Arial,sans-serif;font-size:19px;line-height:28px;font-weight:500;color:#fff4e0">The long version comes with <span class="hl" style="color:#ffd166;font-weight:800">four power-ups for your 2027</span>. Slight hiccup: they ran off.</p>
+        </td></tr>
+
+        <!-- CTA 1: the hero GIF is the way in (the title screen with Niko chasing the presents; its first frame is complete for Outlook) -->
+        <tr><td class="pad" style="padding:24px 24px 6px">
+          <a href="{{PLAY_URL}}" target="_blank" style="text-decoration:none;display:block">
+            <img src="{{ASSET_BASE}}/edm/hero.gif" width="546" alt="Mighty Holiday Action. Tap to play." style="width:100%;max-width:546px;height:auto;border:2px solid #ff5c02;border-radius:8px;color:#ffd166;font-family:'Trebuchet MS',Arial,sans-serif;font-size:20px;font-weight:bold;background:#120d24">
           </a>
         </td></tr>
-
-        <!-- Headline -->
-        <tr><td class="pad" align="center" style="padding:30px 44px 6px">
-          <p class="font h1" style="margin:0;font-family:'Alegreya Sans','Trebuchet MS',Arial,sans-serif;font-size:24px;line-height:30px;font-weight:700;color:#fff6e6">A little holiday thank-you for</p>
-          <h1 class="font name" style="margin:4px 0 0;font-family:'Alegreya Sans','Trebuchet MS',Arial,sans-serif;font-size:42px;line-height:46px;font-weight:800;color:#ffd166">{{CLIENT_NAME}}</h1>
+        <tr><td align="center" style="padding:0 24px 4px">
+          <p style="margin:0;font-family:'Alegreya Sans','Trebuchet MS',Arial,sans-serif;font-size:13px;line-height:20px;color:#a99cc4">Tap the screen to play.</p>
         </td></tr>
 
-        <!-- Message -->
-        <tr><td class="pad" align="center" style="padding:16px 52px 4px">
-          <p class="font body" style="margin:0;font-family:'Alegreya Sans','Trebuchet MS',Arial,sans-serif;font-size:19px;line-height:28px;font-weight:500;color:#e9e1f5">We made you something: a two-minute game set in our little pixel town. Four gifts have run away. Help Niko catch them all, then stay for a message from the team.</p>
+        <!-- CTA 2: the invitation ticket GIF (smaller than the hero; its first frame is complete for Outlook) -->
+        <tr><td class="pad" align="center" style="padding:26px 44px 6px">
+          <a href="{{PLAY_URL}}" target="_blank" style="text-decoration:none;display:block">
+            <img src="{{ASSET_BASE}}/edm/ticket.gif" width="480" alt="Admit one, New Year's Eve. You're invited: 31 Dec 2026, 11:55 PM, our little pixel town. Mission: catch all four before midnight. Your spot: by the tree." style="width:100%;max-width:480px;height:auto;margin:0 auto;color:#ffd166;font-family:'Trebuchet MS',Arial,sans-serif;font-size:16px;font-weight:bold;background:#1e1638">
+          </a>
+        </td></tr>
+        <tr><td align="center" style="padding:2px 24px 0">
+          <p style="margin:0;font-family:'Alegreya Sans','Trebuchet MS',Arial,sans-serif;font-size:13px;line-height:20px;color:#a99cc4">Reserved for {{CLIENT_NAME}}. <a href="{{PLAY_URL}}" target="_blank" style="color:#ff9a3c;font-weight:700;text-decoration:none">Accept your invitation &#9654;&#xFE0E;</a></p>
         </td></tr>
 
-        <!-- Button (VML for Outlook on Windows, a styled link everywhere else) -->
-        <tr><td class="pad btn" align="center" style="padding:26px 44px 8px">
-          <!--[if mso]>
-          <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="{{PLAY_URL}}" style="height:56px;v-text-anchor:middle;width:320px;" arcsize="12%" strokecolor="#b9420a" strokeweight="2px" fillcolor="#ff5c02">
-            <w:anchorlock/>
-            <center style="color:#ffffff;font-family:'Trebuchet MS',Arial,sans-serif;font-size:20px;font-weight:bold;">Play your holiday gift &#9654;&#xFE0E;</center>
-          </v:roundrect>
-          <![endif]-->
-          <!--[if !mso]><!-->
-          <a href="{{PLAY_URL}}" target="_blank" class="font" style="display:inline-block;background:#ff5c02;color:#ffffff;font-family:'Alegreya Sans','Trebuchet MS',Arial,sans-serif;font-size:21px;font-weight:800;line-height:56px;padding:0 38px;border-radius:7px;text-decoration:none;border-bottom:4px solid #b9420a">Play your holiday gift &#9654;&#xFE0E;</a>
-          <!--<![endif]-->
-        </td></tr>
-        <tr><td class="pad" align="center" style="padding:8px 44px 30px">
-          <p class="font" style="margin:0;font-family:'Alegreya Sans','Trebuchet MS',Arial,sans-serif;font-size:15px;line-height:21px;color:#a99cc4">Works on phone and desktop. Sound on.</p>
-        </td></tr>
-
-        <!-- Sign-off -->
-        <tr><td class="pad" align="center" style="padding:0 44px 32px">
-          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-top:1px solid #3a2f5c;font-size:0;line-height:0">&nbsp;</td></tr></table>
-          <p class="font body" style="margin:22px 0 0;font-family:'Alegreya Sans','Trebuchet MS',Arial,sans-serif;font-size:18px;line-height:26px;font-weight:500;color:#e9e1f5">Thank you for 2026. We loved building it with you.</p>
-          <p class="font" style="margin:6px 0 0;font-family:'Alegreya Sans','Trebuchet MS',Arial,sans-serif;font-size:17px;line-height:24px;font-weight:700;color:#ffd166">Crystal, Chris, Niko and everyone at Tuncarp</p>
+        <!-- Gratitude and sign-off -->
+        <tr><td class="pad" style="padding:26px 44px 34px">
+          <p class="body" style="margin:0 0 18px;font-family:'Alegreya Sans','Trebuchet MS',Arial,sans-serif;font-size:19px;line-height:28px;font-weight:500;color:#fff4e0">We're grateful for your trust, collaboration and support this year. Here's to a wonderful holiday season, and to everything still ahead.</p>
+          <p class="body" style="margin:0;font-family:'Alegreya Sans','Trebuchet MS',Arial,sans-serif;font-size:19px;line-height:28px;font-weight:700;color:#ffd166">{{SENDER}}</p>
+          <p class="body" style="margin:0 0 20px;font-family:'Alegreya Sans','Trebuchet MS',Arial,sans-serif;font-size:19px;line-height:28px;font-weight:500;color:#fff4e0">and everyone at Tuncarp</p>
+          <p style="margin:0;font-family:'Alegreya Sans','Trebuchet MS',Arial,sans-serif;font-size:15px;line-height:22px;font-style:italic;color:#a99cc4">P.S. Best with sound, unless you're reading this in a meeting.</p>
         </td></tr>
 
       </table>
@@ -96,8 +87,8 @@
 
     <!-- Fallback link + footer -->
     <tr><td class="pad" align="center" style="padding:22px 30px 0">
-      <p class="font" style="margin:0;font-family:'Alegreya Sans','Trebuchet MS',Arial,sans-serif;font-size:13px;line-height:19px;color:#8d80aa">Button not working? Open your gift here:<br><a href="{{PLAY_URL}}" target="_blank" style="color:#ffd166;text-decoration:underline;word-break:break-all">{{PLAY_URL}}</a></p>
-      <p class="font" style="margin:14px 0 0;font-family:'Alegreya Sans','Trebuchet MS',Arial,sans-serif;font-size:12px;line-height:18px;color:#6f6390">You're receiving this because you work with Tuncarp.</p>
+      <p style="margin:0;font-family:'Alegreya Sans','Trebuchet MS',Arial,sans-serif;font-size:13px;line-height:19px;color:#8d80aa">Can't see the pictures? Play here:<br><a href="{{PLAY_URL}}" target="_blank" style="color:#ffd166;text-decoration:underline;word-break:break-all">{{PLAY_URL}}</a></p>
+      <p style="margin:14px 0 0;font-family:'Alegreya Sans','Trebuchet MS',Arial,sans-serif;font-size:12px;line-height:18px;color:#6f6390">You're receiving this because you work with Tuncarp.</p>
     </td></tr>
 
   </table>

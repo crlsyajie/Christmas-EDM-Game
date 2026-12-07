@@ -26,13 +26,15 @@ CLIENTS = [  # (name shown in the email, route slug) - same 25 companies as the 
     ("Hyrewise", "hyrewise"), ("We are Boutique", "we-are-boutique"), ("SJ", "sj"),
     ("Engine Service Design", "engine-service-design"), ("Imerza", "imerza"),
 ]
-SUBJECT = "A little holiday thank-you for {name} \U0001F381"
-PREVIEW = "Four gifts ran away. Help Niko catch them: a two-minute holiday thank-you for {name}."
+SUBJECT = "Wishing you a mighty holiday. Action!"
+PREVIEW = "Hi {first}, thank you for this year. That's the short version."
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", required=True, help="public address of the hosted game, no trailing slash")
+    ap.add_argument("--first", default="[First name]", help="greeting name, or a mail-merge tag such as *|FNAME|*")
+    ap.add_argument("--sender", default="[Sender]", help="who signs the email")
     args = ap.parse_args()
     base = args.base.rstrip("/")
     here = pathlib.Path(__file__).parent
@@ -43,10 +45,12 @@ def main():
         url = f"{base}/{slug}"
         page = (tpl.replace("{{CLIENT_NAME}}", html.escape(name))
                    .replace("{{PLAY_URL}}", html.escape(url, quote=True))
-                   .replace("{{ASSET_BASE}}", html.escape(base, quote=True)))
+                   .replace("{{ASSET_BASE}}", html.escape(base, quote=True))
+                   .replace("{{FIRST_NAME}}", html.escape(args.first))
+                   .replace("{{SENDER}}", html.escape(args.sender)))
         assert "{{" not in page, f"unfilled placeholder in {slug}"
         (out / f"{slug}.html").write_text(page, encoding="utf-8")
-        rows.append([name, url, SUBJECT.format(name=name), PREVIEW.format(name=name)])
+        rows.append([name, url, SUBJECT, PREVIEW.format(first=args.first)])
     with open(out / "links.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f); w.writerow(["client", "link", "subject", "preview_text"]); w.writerows(rows)
     print(f"{len(rows)} emails -> {out}  (largest {max((out / f'{s}.html').stat().st_size for _, s in CLIENTS)} bytes)")
