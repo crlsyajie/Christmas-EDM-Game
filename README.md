@@ -32,6 +32,11 @@ Send `https://<your-domain>/<link>`:
 | Waystone | `/waystone` |
 | Yumami PH | `/yumami-ph` |
 | Fore Management | `/fore-management` |
+| Hyrewise | `/hyrewise` |
+| We are Boutique | `/we-are-boutique` |
+| SJ (Surbana Jurong) | `/sj` |
+| Engine Service Design | `/engine-service-design` |
+| Imerza | `/imerza` |
 
 - Capitals and spacing don't matter (`/Aldar`, `/aldar`, `/publicisjapan` all work). A name that isn't on the list still works: `/koi-bank` shows "Koi Bank".
 - The bare address `/` plays a generic version with no company name.
@@ -66,7 +71,7 @@ Any static host works (Netlify, Vercel, S3, Tuncarp's own site). Upload `index.h
 - Gift 1 TRUST: Tita Ning's bibingka stall (west market)
 - Gift 2 PATIENCE: on Mang Oscar's fishing line (east pond)
 - Gift 3 FEEDBACK: under Biscuit the dog (south houses)
-- Gift 4 SUPPORT: Ben's pillow at the bus stop (south-east). "Clearly, I'm very supportive."
+- Gift 4 SUPPORT: Ben's pillow at the jeep stop (south-east). "Clearly, I'm very supportive."
 - Gift 5 BIG IDEAS: at the videoke with Lola Pining (north-west)
 - Start: in front of Dex at the snow machine (east). Dex sends you to the office front; reaching it triggers Rio's brief
 - Flavour: the office cat
@@ -105,7 +110,7 @@ Every spoken line can be voiced. Until clips are added, characters babble instea
 ## Cast, portraits and voices (2026-11-12)
 - **Chris** is the hero: short dark hair, full beard, navy tee. In dialogue his portrait wears a Christmas elf hat. He has no spoken lines; Rio gives the closing thank-you.
 - **Gift-get moment:** Chris raises both arms with the gift overhead in a glowing bubble, with light rays and sparkles, for about a second.
-- **Townsfolk** (no longer Filipino-coded): Nora (cocoa stand), Gus (fisherman), Milo and Biscuit, Ben (night-bus driver), Grandma Pearl (karaoke). Signs read COCOA, KARAOKE and BUS STOP.
+- **Townsfolk** (no longer Filipino-coded): Nora (cocoa stand), Gus (fisherman), Milo and Biscuit, Ben (night-jeep driver), Grandma Pearl (karaoke). Signs read COCOA, KARAOKE and JEEP STOP.
 - **Dialogue:** a large pixel-art portrait of each speaker stands beside the box, with a name plate and a short title ("Head of Snow", "Karaoke Legend"). Every character has one, including the gifts, Biscuit and the cat.
 - **Voices:** 31 lines recorded on ElevenLabs v3. Each line has one delivery cue (an inline audio tag), and no ellipsis pauses. Each character's brief and every directed line are in `vo/cast.json`; edit a line there and re-run `node vo/generate.mjs`.
 - **Direction:** `vo/VO_DIRECTION.md` is the voice-over script. It covers who each character is, and each line's situation, intent and the performed take sent to ElevenLabs. Clips are not time-stretched; only dead pauses longer than 0.25 s are trimmed.

@@ -15,7 +15,7 @@ The hero GIF and logo load from <base>/edm/, so host the game folder as-is.
 """
 import argparse, csv, html, pathlib
 
-CLIENTS = [  # (name shown in the email, route slug) - same 19 companies as the game
+CLIENTS = [  # (name shown in the email, route slug) - same 25 companies as the game
     ("Aldar", "aldar"), ("Wasl", "wasl"), ("Publicis PH", "publicis-ph"), ("Publicis Japan", "publicis-japan"),
     ("Valtech SG", "valtech-sg"), ("Valtech UAE", "valtech-uae"), ("Moonjar", "moonjar"),
     ("Tribal Experience", "tribal-experience"), ("Roosterpunk", "roosterpunk"), ("Metropolis", "metropolis"),
@@ -23,6 +23,8 @@ CLIENTS = [  # (name shown in the email, route slug) - same 19 companies as the 
     ("Battenhall", "battenhall"), ("BoniPrime", "boniprime"), ("Loft Spaces", "loft-spaces"),
     ("A&R Biz", "ar-biz"), ("Waystone", "waystone"), ("Yumami PH", "yumami-ph"),
     ("Fore Management", "fore-management"),
+    ("Hyrewise", "hyrewise"), ("We are Boutique", "we-are-boutique"), ("SJ", "sj"),
+    ("Engine Service Design", "engine-service-design"), ("Imerza", "imerza"),
 ]
 SUBJECT = "A little holiday thank-you for {name} \U0001F381"
 PREVIEW = "Four gifts ran away. Help Niko catch them: a two-minute holiday thank-you for {name}."
