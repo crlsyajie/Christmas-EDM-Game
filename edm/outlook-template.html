@@ -9,16 +9,22 @@
 <!-- Plain Outlook email: every word is live text in Outlook's own font; the hero GIF and the button GIF are the only pictures. -->
 <body style="margin:0;padding:0;background:#ffffff">
 <div style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:#ffffff;opacity:0">Hi {{FIRST_NAME}}, thank you for this year. That's the short version.&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;</div>
-<div style="font-family:Aptos,Calibri,'Segoe UI',Arial,sans-serif;font-size:11pt;line-height:1.45;color:#242424;max-width:600px">
+<div style="font-family:Aptos,Calibri,'Segoe UI',Arial,sans-serif;font-size:11pt;line-height:1.45;color:#242424">
 <p style="margin:0 0 14px">Hi {{FIRST_NAME}},</p>
 <p style="margin:0 0 14px">Thank you for this year. That's the short version.</p>
 <p style="margin:0 0 14px">The long version comes with four power-ups for your 2027. Slight hiccup: they ran off.</p>
 
-<a href="{{PLAY_URL}}" target="_blank"><img src="{{HERO}}" width="600" height="338" alt="Mighty Holiday Action. Happy holidays! Start." style="display:block;width:100%;max-width:600px;height:auto;border:0"></a>
-<p style="margin:5px 0 16px;font-size:8.5pt;color:#707070">The GIF is the link into the game.</p>
+<!-- both GIFs sit in full-width centred tables, so Outlook centres them in the reading pane too -->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse"><tr><td align="center" style="padding:0">
+<a href="{{PLAY_URL}}" target="_blank"><img src="{{HERO}}" width="600" height="338" alt="Mighty Holiday Action. Happy holidays! Start." style="display:block;width:100%;max-width:600px;height:auto;border:0;margin:0 auto"></a>
+<p style="margin:5px 0 0;font-size:8.5pt;color:#707070;text-align:center">The GIF is the link into the game.</p>
+</td></tr></table>
+<div style="height:16px;line-height:16px;font-size:1px">&nbsp;</div>
 
 <p style="margin:0 0 10px">Catch all four before midnight (game time, so no rush). It takes about two minutes, in your browser:</p>
-<a href="{{PLAY_URL}}" target="_blank"><img src="{{BUTTON}}" width="200" height="54" alt="Start the hunt" style="display:block;width:200px;height:auto;border:0"></a>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse"><tr><td align="center" style="padding:0">
+<a href="{{PLAY_URL}}" target="_blank"><img src="{{BUTTON}}" width="200" height="54" alt="Start the hunt" style="display:block;width:200px;height:auto;border:0;margin:0 auto"></a>
+</td></tr></table>
 <p style="margin:16px 0 14px">We're grateful for your trust, collaboration and support this year. Here's to a wonderful holiday season, and to everything still ahead.</p>
 <p style="margin:0 0 14px">{{SENDER}}<br>and everyone at Tuncarp</p>
 <p style="margin:0">P.S. Best with sound, unless you're reading this in a meeting.</p>

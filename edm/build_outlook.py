@@ -53,6 +53,19 @@ def main():
         (out / f"{slug}.eml").write_bytes(bytes(draft(page, hc, tc, company)))
     b64 = lambda n: "data:image/gif;base64," + base64.b64encode((HERE / n).read_bytes()).decode()
     (out / "preview.html").write_text(fill(tpl, "[Company]", LIVE, a.first, a.sender, b64("hero.gif"), b64("button.gif")), encoding="utf-8")
+    # a presentation preview: the same email inside an Outlook-style message window, with breathing room
+    body = fill(tpl, "[Company]", LIVE, a.first, a.sender, b64("hero.gif"), b64("button.gif"))
+    inner = body[body.index("<body"):body.index("</body>")]
+    inner = inner[inner.index(">") + 1:]
+    frame = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{html.escape(SUBJECT)} (preview)</title>
+<style>body{{margin:0;background:#e9e7ef;font-family:Aptos,Calibri,'Segoe UI',Arial,sans-serif}}
+.win{{max-width:720px;margin:40px auto;background:#fff;border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 12px 40px rgba(30,20,60,.14);overflow:hidden}}
+.hd{{background:#f3f1ec;border-bottom:1px solid #e3dfd6;padding:16px 32px;font-size:10pt;color:#555}}
+.hd div{{display:flex;gap:18px;line-height:1.75}}.hd span{{width:64px;flex:none;color:#888}}.hd b{{color:#242424}}
+.bd{{padding:30px 48px 38px}}</style></head><body><div class="win">
+<div class="hd"><div><span>From</span>{html.escape(a.sender)}, Tuncarp</div><div><span>Subject</span><b>{html.escape(SUBJECT)}</b></div><div><span>Preview</span>Hi {html.escape(a.first)}, thank you for this year. That's the short version.</div></div>
+<div class="bd">{inner}</div></div></body></html>"""
+    (out / "preview-framed.html").write_text(frame, encoding="utf-8")
     print(f"{len(jobs)} Outlook drafts -> {out}")
 
 

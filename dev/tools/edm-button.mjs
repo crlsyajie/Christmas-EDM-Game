@@ -11,7 +11,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const OUT = path.join(ROOT, 'edm');
 const BASE = process.env.BASE || 'http://localhost:8765';
 const FFMPEG = process.env.FFMPEG || 'ffmpeg';
-const PORT = 9344, W = 640, OUTW = 320, FPS = 15, FRAMES = 75;   // drawn at 2x, 5 s loop
+const PORT = 9344, W = 640, OUTW = 320, FPS = +(process.env.FPS || 10), FRAMES = FPS * 5;   // drawn at 2x, 5 s loop
 
 const prof = path.join(tmpdir(), 'edm-bt-prof');
 const chrome = spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', ['--headless=new', `--remote-debugging-port=${PORT}`,
@@ -42,7 +42,9 @@ for (let f = 0; f < FRAMES; f++) {
 }
 const oh = Math.round(H * OUTW / W / 2) * 2;
 execFileSync(FFMPEG, ['-v', 'error', '-y', '-framerate', String(FPS), '-i', path.join(dir, 'f%03d.png'), '-vf',
-  `scale=${OUTW}:${oh}:flags=lanczos,split[a][b];[a]palettegen=max_colors=96:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle`, '-loop', '0', path.join(OUT, NAME + '.gif')]);
+  `scale=${OUTW}:${oh}:flags=lanczos,split[a][b];[a]palettegen=max_colors=64:stats_mode=diff[p];[b][p]paletteuse=dither=none:diff_mode=rectangle`, '-loop', '0', path.join(OUT, NAME + '.gif')]);
+// lossy LZW squeeze (needs gifsicle; skipped if missing)
+try { execFileSync(process.env.GIFSICLE || 'gifsicle', ['-O3', `--lossy=${process.env.LOSSY || 60}`, '-b', path.join(OUT, NAME + '.gif')]); } catch (e) { console.log('gifsicle not found, GIF left uncompressed'); }
 execFileSync(FFMPEG, ['-v', 'error', '-y', '-i', path.join(dir, 'f000.png'), '-vf', `scale=${OUTW}:${oh}:flags=lanczos`, path.join(OUT, NAME + '-still.png')]);
 rmSync(dir, { recursive: true, force: true });
 console.log(`edm/${NAME}.gif ${OUTW}x${oh}`);

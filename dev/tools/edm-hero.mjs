@@ -12,7 +12,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const OUT = path.join(ROOT, 'edm');
 const BASE = process.env.BASE || 'http://localhost:8765';
 const FFMPEG = process.env.FFMPEG || 'ffmpeg';
-const PORT = 9341, W = 1200, H = 676, FPS = 15, FRAMES = 75;   // 5 s loop, rendered frame by frame by edm-hero-anim.js
+const GIFSICLE = process.env.GIFSICLE || 'gifsicle';
+const PORT = 9341, W = 1200, H = 676, FPS = +(process.env.FPS || 10), FRAMES = FPS * 5;   // 5 s loop, rendered frame by frame by edm-hero-anim.js
 const list = [['Happy holidays!', '']];
 mkdirSync(OUT, { recursive: true });
 
@@ -35,7 +36,7 @@ await send('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceSc
 // the title screen becomes the email hero: no ribbon, no greeting paragraph; "Happy holidays!" sits in the game's
 // own dark message panel (the 11:55 PM clock on its top edge), then the game's Start button. Everything has a solid backing.
 const dress = (name) => `(()=>{const q=s=>document.querySelector(s),e=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  q('#forline').style.display='none';q('#greet').style.display='none';q('#hint').style.display='none';
+  q('#forline').style.display='none';q('#greet').style.display='none';q('#hint').style.display='none';if(q('#skipBtn'))q('#skipBtn').style.display='none';
   const f=q('#forName');f.classList.remove('hidden');f.innerHTML='<span class="fx name" data-t="'+e(${JSON.stringify(name)})+'"><b>'+e(${JSON.stringify(name)})+'</b></span>';
   f.style.cssText+='white-space:nowrap;margin:.2em 0 0;font-size:42px';
   q('.tmsg').style.cssText+='padding:1em 2.4em .6em;max-width:max-content;margin-top:2.3em;margin-bottom:1.7em';
@@ -59,7 +60,9 @@ for (const [name, slug] of list) {
   }
   const gif = path.join(OUT, 'hero.gif');
   execFileSync(FFMPEG, ['-v', 'error', '-y', '-framerate', String(FPS), '-i', path.join(dir, 'f%03d.png'), '-vf',
-    'scale=600:338:flags=lanczos,split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle', '-loop', '0', gif]);
+    'scale=600:338:flags=lanczos,split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];[b][p]paletteuse=dither=none:diff_mode=rectangle', '-loop', '0', gif]);
+  // lossy LZW squeeze: no dither above, so gifsicle can merge near-identical pixels between frames
+  try { execFileSync(GIFSICLE, ['-O3', `--lossy=${process.env.LOSSY || 60}`, '-b', gif]); } catch (e) { console.log('gifsicle not found, GIF left uncompressed'); }
   execFileSync(FFMPEG, ['-v', 'error', '-y', '-i', path.join(dir, 'f000.png'), '-vf', 'scale=600:338:flags=lanczos', path.join(OUT, 'hero-still.png')]);
   rmSync(dir, { recursive: true, force: true });
   console.log('done');
