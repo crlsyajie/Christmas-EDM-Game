@@ -737,6 +737,8 @@ html,body{overflow:hidden;overscroll-behavior:none}
 @media (max-width:560px){#opener .thx.finale #thxExtra .pu-chip .pu-name{font-size:12px;white-space:normal}}
 /* CD 12/11: the power-up message and its side effect read bigger on laptops, TVs and 4K */
 @media (min-width:900px) and (min-height:520px){#igEff{font-size:clamp(22px,4.2vmin,110px)}#igSide{font-size:clamp(17px,3vmin,80px)}#itemget .ig-fx{width:min(72vw,130vmin)}}
+/* CD 12/11: on slow machines (see perfWatch) the Skip button drops its live blur */
+body.lowfx #dskip{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(15,10,32,.8)}
 </style>
 </head>
 <body>
@@ -2543,8 +2545,14 @@ function update(dt){
 
 /* ---------- render ---------- */
 const ctx=cvs.getContext('2d');let SC=3,VW=320,VH=180,DPR=1;
+/* CD 12/11: smoothness guard. If the game runs below ~45 fps (big 4K screens on laptop graphics), draw the screen
+   less sharply (75%, then 50%) and drop the Skip button's live blur. Fast machines never trigger it. */
+let perfScale=1,perfN=0,perfSum=0;
+function perfWatch(ms){if(document.hidden||ms>250||mode==='title'){perfN=0;perfSum=0;return;}perfN++;perfSum+=ms;
+  if(perfN<90)return;const avg=perfSum/perfN;perfN=0;perfSum=0;
+  if(avg>22&&perfScale>.5){perfScale=perfScale>.8?.75:.5;document.body.classList.add('lowfx');resize();}}
 const buf=mk(1,1),b=buf.getContext('2d'),lightC=mk(1,1),lg=lightC.getContext('2d');
-function resize(){const w=Math.max(1,innerWidth),h=Math.max(1,innerHeight);DPR=Math.min(2,devicePixelRatio||1);SC=Math.max(2,Math.round(Math.min(w,h)/215));VW=Math.ceil(w/SC);VH=Math.ceil(h/SC);buf.width=VW;buf.height=VH;lightC.width=VW;lightC.height=VH;cvs.width=Math.round(w*DPR);cvs.height=Math.round(h*DPR);ctx.imageSmoothingEnabled=false;b.imageSmoothingEnabled=false;}
+function resize(){const w=Math.max(1,innerWidth),h=Math.max(1,innerHeight);DPR=Math.max(.5,Math.min(2,devicePixelRatio||1)*perfScale);SC=Math.max(2,Math.round(Math.min(w,h)/215));VW=Math.ceil(w/SC);VH=Math.ceil(h/SC);buf.width=VW;buf.height=VH;lightC.width=VW;lightC.height=VH;cvs.width=Math.round(w*DPR);cvs.height=Math.round(h*DPR);ctx.imageSmoothingEnabled=false;b.imageSmoothingEnabled=false;}
 addEventListener('resize',resize);
 const lightCache=new Map();
 function lightSpr(r,col){const k=r+col;if(lightCache.has(k))return lightCache.get(k);const c=mk(r*2,r*2),g=c.getContext('2d'),[R_,G_,B_]=hex(col),gr=g.createRadialGradient(r,r,0,r,r,r);gr.addColorStop(0,`rgba(${R_},${G_},${B_},1)`);gr.addColorStop(.45,`rgba(${R_},${G_},${B_},.45)`);gr.addColorStop(1,`rgba(${R_},${G_},${B_},0)`);g.fillStyle=gr;g.fillRect(0,0,r*2,r*2);lightCache.set(k,c);return c;}
@@ -2773,7 +2781,7 @@ function drawPsy(){const d=pimg.data,t=time;for(let y=0;y<100;y++){const wob=Mat
 
 /* ---------- boot ---------- */
 let lastTs=0;
-function loop(ts){const dt=Math.min(.05,(ts-lastTs)/1000||0);lastTs=ts;
+function loop(ts){if(lastTs)perfWatch(ts-lastTs);const dt=Math.min(.05,(ts-lastTs)/1000||0);lastTs=ts;
   if(mode==='end'){time+=dt;drawPsy();musicTick();hypeTick();}else{update(dt);render();musicTick();hypeTick();}
   requestAnimationFrame(loop);}
 (async function boot(){try{document.fonts.load('16px "Press Start 2P"').then(()=>glyphCache.clear());}catch(e){}
