@@ -732,6 +732,9 @@ html,body{overflow:hidden;overscroll-behavior:none}
 #slots{gap:max(2px,calc(var(--k)*.3))}
 #slots canvas{width:max(20px,calc(var(--k)*2.7));height:max(24px,calc(var(--k)*3.2))}
 }
+/* CD 12/11: each power-up on the thank-you card carries its name under the icon */
+#opener .thx.finale #thxExtra .pu-chip .pu-name{display:block;font:400 clamp(13px,calc(var(--k)*1.5),28px)/1.05 'Bangers','Alegreya Sans',sans-serif;letter-spacing:.05em;color:#fff4e0;text-shadow:0 0 .5em var(--c),0 2px 3px rgba(0,0,0,.7);white-space:nowrap}
+@media (max-width:560px){#opener .thx.finale #thxExtra .pu-chip .pu-name{font-size:12px;white-space:normal}}
 </style>
 </head>
 <body>
@@ -2297,7 +2300,7 @@ async function skipFromGame(){
 }
 /* the four power-ups on the thank-you card */
 function powerList(){const d=document.createElement('div');d.className='pu-list';d.innerHTML='<div class="pu-k">Your power-ups for 2027</div>';const row=document.createElement('div');row.className='pu-row';
-  PU.forEach((p,i)=>{const c=document.createElement('div');c.className='pu-chip';c.style.setProperty('--c',p.col);const cv=mk(14,17);cv.getContext('2d').drawImage(giftSprite(i,0),0,0);c.appendChild(cv);c.title=p.title;c.setAttribute('role','img');c.setAttribute('aria-label',p.title);row.appendChild(c);});
+  PU.forEach((p,i)=>{const c=document.createElement('div');c.className='pu-chip';c.style.setProperty('--c',p.col);const cv=mk(14,17);cv.getContext('2d').drawImage(giftSprite(i,0),0,0);c.appendChild(cv);const nm=document.createElement('span');nm.className='pu-name';nm.textContent=p.title;c.appendChild(nm);c.title=p.title;c.setAttribute('role','img');c.setAttribute('aria-label',p.title);row.appendChild(c);});
   d.appendChild(row);return d;}
 /* GAME START / SEE YOU IN 2027: the card's lettering without the character, floating over the live town */
 function banner({kick='',title,sub='',col='#ff5c02',auto=0,sting=false}){if(aborted)return HANG;return new Promise(res=>{
