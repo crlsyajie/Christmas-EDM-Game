@@ -22,3 +22,6 @@ edm/*-still.png
 
 # Netlify build output (made by netlify.toml)
 site/
+
+# device QA screenshots (local proof, rebuilt per QA pass)
+dev/qa-*/
