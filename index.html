@@ -841,7 +841,7 @@ let CLIENT='',WHO='our clients';
 /* which company is this link for? /aldar (path), /#aldar (hash) or ?for=aldar all work. Known companies get their exact
    spelling ("Mission+", "A&R Biz"); anything else becomes a readable name ("koi-bank" -> "Koi Bank"). */
 function routeCompany(){
-  const segs=location.pathname.split('/').filter(Boolean);let s=decodeURIComponent(segs.length?segs[segs.length-1]:'').replace(/\.html?$/i,'');
+  const segs=location.pathname.split('/').filter(x=>x&&x!=='Christmas-EDM-Game');let s=decodeURIComponent(segs.length?segs[segs.length-1]:'').replace(/\.html?$/i,'');
   if(/^index$/i.test(s))s='';if(!s)s=decodeURIComponent(location.hash.replace(/^#\/?/,''));if(!s)s=params.get('for')||params.get('to')||'';
   s=cleanName(s);if(!s)return '';const key=s.toLowerCase().replace(/[^a-z0-9]/g,'');
   const hit=CLIENTS.find(c=>c.toLowerCase().replace(/[^a-z0-9]/g,'')===key)||ROUTE_ALIASES[key];if(hit)return hit;
